@@ -339,7 +339,7 @@
                 <div class="about-stats">
                     <div class="about-stat">
                         <div class="stat-value">
-                            <span class="stat-number counter" data-target="20">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-number counter" data-target="6">0</span><span class="stat-suffix">+</span>
                         </div>
                         <span class="stat-label" data-i18n="stat-proyectos">Proyectos</span>
                     </div>
@@ -351,9 +351,9 @@
                     </div>
                     <div class="about-stat">
                         <div class="stat-value">
-                            <span class="stat-number counter" data-target="100">0</span><span class="stat-suffix">%</span>
+                            <span class="stat-number counter" data-target="6">0</span><span class="stat-suffix">+</span>
                         </div>
-                        <span class="stat-label" data-i18n="stat-sat">Satisfacción</span>
+                        <span class="stat-label" data-i18n="stat-sat">Clientes</span>
                     </div>
                 </div>
 
@@ -448,10 +448,36 @@
                     <div class="scroll-stack-card">
                         <article class="project-card glass-card reveal"
                                  role="button" tabindex="0"
-                                 aria-label="Ver detalles: Le Papillon Peluquerías"
+                                 aria-label="Ver detalles: Magnolia Coffee and Tea"
                                  data-project="0"
                                  onclick="openProject(0)"
                                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(0)}">
+                            <div class="project-img-wrapper">
+                                <div class="project-img" aria-hidden="true">
+                                    <img src="images/CapturaMagnolia.png" alt="Magnolia Coffee and Tea" loading="lazy">
+                                    <div class="project-overlay">
+                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
+                                    </div>
+                                    <span class="project-badge"><span>Online</span></span>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Magnolia Coffee and Tea</h3>
+                                <p data-i18n="projmag-desc">Sitio y tienda online para una cafetería de especialidad en Adrogué, con menú, opciones sin TACC y experiencias</p>
+                                <div class="tech-tags">
+                                    <span>WordPress</span><span>WooCommerce</span><span>Custom Theme</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="scroll-stack-card">
+                        <article class="project-card glass-card reveal"
+                                 role="button" tabindex="0"
+                                 aria-label="Ver detalles: Le Papillon Peluquerías"
+                                 data-project="1"
+                                 onclick="openProject(1)"
+                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(1)}">
                             <div class="project-img-wrapper">
                                 <div class="project-img" aria-hidden="true">
                                     <img src="images/CapturaLePapillon.png" alt="Le Papillon Peluquerías" loading="lazy">
@@ -466,58 +492,6 @@
                                 <p data-i18n="proj0-desc">Sitio web para cadena de peluquerías con galería, servicios y reservas</p>
                                 <div class="tech-tags">
                                     <span>WordPress</span><span>Figma</span><span>Elementor</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: The Park Estudio"
-                                 data-project="1"
-                                 onclick="openProject(1)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(1)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaThePark.png" alt="The Park Estudio" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span data-i18n="proj1-metric">Online</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="proj1-title">The Park Estudio</h3>
-                                <p data-i18n="proj1-desc">Plataforma web para estudio de danza, orientado a venta de entradas para evento internacional</p>
-                                <div class="tech-tags">
-                                    <span>Wordpress</span><span>Elementor</span><span>WooCommerce</span><span>FooEvents</span><span>PHP</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: Uno7Street"
-                                 data-project="2"
-                                 onclick="openProject(2)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(2)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaUno7Street.png" alt="Uno7Street" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span data-i18n="proj2-metric">Online</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="proj2-title">Uno7Street</h3>
-                                <p data-i18n="proj2-desc">Tienda online de ropa urbana con integración de pago y envío junto a un panel de administración</p>
-                                <div class="tech-tags">
-                                    <span>Empretienda</span><span>Figma</span><span>Edición Audiovisual</span>
                                 </div>
                             </div>
                         </article>
@@ -544,6 +518,32 @@
                                 <p data-i18n="proj3-desc">Página para agencia de marketing digital de alto impacto y estética</p>
                                 <div class="tech-tags">
                                     <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Figma</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="scroll-stack-card">
+                        <article class="project-card glass-card reveal"
+                                 role="button" tabindex="0"
+                                 aria-label="Ver detalles: Uno7Street"
+                                 data-project="4"
+                                 onclick="openProject(4)"
+                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(4)}">
+                            <div class="project-img-wrapper">
+                                <div class="project-img" aria-hidden="true">
+                                    <img src="images/CapturaUno7Street.png" alt="Uno7Street" loading="lazy">
+                                    <div class="project-overlay">
+                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
+                                    </div>
+                                    <span class="project-badge"><span data-i18n="proj2-metric">Online</span></span>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3 data-i18n="proj2-title">Uno7Street</h3>
+                                <p data-i18n="proj2-desc">Tienda online de ropa urbana con integración de pago y envío junto a un panel de administración</p>
+                                <div class="tech-tags">
+                                    <span>Empretienda</span><span>Figma</span><span>Edición Audiovisual</span>
                                 </div>
                             </div>
                         </article>

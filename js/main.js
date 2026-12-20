@@ -8,6 +8,33 @@
 // ── Project data ────────────────────────────────────────────────────────────
 const PROJECTS = [
     {
+        title: 'Magnolia Coffee and Tea',
+        title_en: 'Magnolia Coffee and Tea',
+        description: 'Sitio web para una cafetería de especialidad de Adrogué que reúne identidad de marca, menú y tienda online en un solo lugar. Lo desarrollé sobre un tema de WordPress a medida con WooCommerce para pedidos online, con una estética cálida en verde oliva y crema, un menú claro con opciones sin TACC bien identificadas y una sección de experiencias (cerámica & brunch, Flower Bar, Magno Feria) conectada directamente a WhatsApp.',
+        description_en: 'Website for a specialty coffee shop in Adrogué that brings brand identity, menu, and online store together in one place. I built it on a custom WordPress theme with WooCommerce for online orders, with a warm olive-and-cream look, a clear menu with well-labeled gluten-free options, and an experiences section (ceramics & brunch, Flower Bar, Magno Feria) wired straight to WhatsApp.',
+        tags: ['WordPress', 'WooCommerce', 'Custom Theme'],
+        imgSrc: 'images/CapturaMagnolia.png',
+        challenges: `
+            <div class="ch-block">
+                <p class="ch-block-title">Desafío Técnico</p>
+                <p>En lugar de depender de una plantilla genérica, construí un <strong class="ch-mark">tema de WordPress a medida</strong> y lo integré con <strong class="ch-mark">WooCommerce</strong> para el flujo de «Pedir Online» (tienda y carrito). Además de la home de una sola página con navegación por secciones, el sitio tiene páginas propias para el menú <strong class="ch-mark">sin TACC</strong> y la historia del café, y botones de contacto por <strong class="ch-mark">WhatsApp</strong> con mensajes pre-armados para cada experiencia, para que consultar sea un solo toque.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Filosofía de Diseño</p>
+                <p>La identidad gira en torno a una paleta de <strong class="ch-mark">verde oliva y crema</strong>, tipografía serif editorial y formas orgánicas inspiradas en la magnolia, para transmitir un lugar cálido «para quedarse». La información clave — horarios, dirección, opciones sin TACC claramente identificadas y reseñas de clientes — está a pocos toques, y el sitio es <strong class="ch-mark">responsive</strong> para que quien busca dónde ir lo resuelva desde el celular.</p>
+            </div>`,
+        challenges_en: `
+            <div class="ch-block">
+                <p class="ch-block-title">Technical Challenge</p>
+                <p>Instead of relying on a generic template, I built a <strong class="ch-mark">custom WordPress theme</strong> and integrated it with <strong class="ch-mark">WooCommerce</strong> for the "Order Online" flow (shop and cart). Besides the single-page home with section navigation, the site has dedicated pages for the <strong class="ch-mark">gluten-free</strong> menu and the coffee story, and <strong class="ch-mark">WhatsApp</strong> contact buttons with pre-written messages for each experience, so getting in touch takes a single tap.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Design Philosophy</p>
+                <p>The identity revolves around an <strong class="ch-mark">olive green and cream</strong> palette, editorial serif typography, and organic shapes inspired by the magnolia flower, conveying a warm place "to stay a while." Key information — opening hours, address, clearly labeled gluten-free options, and customer reviews — is just a few taps away, and the site is <strong class="ch-mark">responsive</strong> so anyone looking for where to go can sort it out from their phone.</p>
+            </div>`,
+        live: 'https://magnoliacoffeeandtea.com/',
+    },
+    {
         title: 'Le Papillon Peluquerías',
         title_en: 'Le Papillon Hair Salon',
         description: 'Un proyecto enfocado en trasladar la sofisticación del salón al entorno digital. Diseñado en Figma y desarrollado en WordPress + Elementor Pro, logramos una interfaz minimalista de estética refinada. La paleta de tonos pastel y la tipografía fina reflejan la elegancia y el cuidado al detalle que definen a la marca.',
@@ -42,72 +69,31 @@ const PROJECTS = [
         ],
     },
     {
-        title: 'The Park Estudio',
-        title_en: 'The Park Studio',
-        description: 'Un desarrollo con una estética urbana y disruptiva, donde el negro y el verde eléctrico dominan la escena. Implementé una solución robusta utilizando WordPress, WooCommerce y FooEvents, permitiendo la gestión técnica de clases y eventos en tiempo real. Un sitio que refleja la fuerza y la rebeldía del estudio con un rendimiento optimizado.',
-        description_en: 'A development with an urban and disruptive aesthetic, where deep blacks and electric greens dominate the scene. I implemented a robust solution using WordPress, WooCommerce, and FooEvents, enabling real-time technical management of classes and events. A site that reflects the studio\'s strength and rebellious spirit with optimized performance.',
-        tags: ['Wordpress', 'Elementor', 'WooCommerce', 'FooEvents', 'PHP'],
-        imgSrc: 'images/CapturaThePark.png',
+        title: 'Cloomy',
+        title_en: 'Cloomy',
+        description: 'Landing page moderna e interactiva desarrollada como proyecto integrador durante la carrera de Desarrollo Web en Digital House. El proyecto abarca desde la conceptualización de la interfaz hasta la implementación en código, aplicando estándares de la industria para presentar la marca Cloomy mediante una navegación intuitiva, maquetación adaptativa y componentes reactivos.',
+        description_en: 'A modern, interactive landing page built as a capstone project during my Web Development studies at Digital House. It spans from interface conceptualization to full code implementation, applying industry standards to present the Cloomy brand through intuitive navigation, adaptive layouts, and reactive components.',
+        tags: ['React', 'JavaScript', 'Vite', 'Tailwind CSS'],
+        imgSrc: 'images/CapturaCloomy.png',
         challenges: `
             <div class="ch-block">
-                <p class="ch-block-title">Concepto Visual</p>
-                <p>No era solo diseñar una web, sino construir una <strong class="ch-mark">plataforma de alta performance</strong> para un estudio de danza. La paleta de <strong class="ch-mark">negros profundos y verdes vibrantes</strong> rompe con lo tradicional, evocando la energía rebelde y urbana que define a sus bailarines. Tipografías de alto contraste y composiciones que guían al usuario desde la inspiración hasta la acción.</p>
+                <p class="ch-block-title">Desafío Técnico</p>
+                <p>Este proyecto integrador de Digital House consolidó una arquitectura de <strong class="ch-mark">componentes modulares y reutilizables</strong> en React, cada uno con responsabilidad única. Apliqué técnicas avanzadas de Tailwind CSS para lograr un sitio <strong class="ch-mark">100% responsive</strong> con tiempos de carga mínimos, sumando estados locales y microinteracciones que mejoran la experiencia sin sacrificar el rendimiento en mobile.</p>
             </div>
             <div class="ch-block">
-                <p class="ch-block-title">Arquitectura Técnica</p>
-                <p>Este proyecto exigió una integración compleja: <strong class="ch-mark">WooCommerce + FooEvents</strong> para automatizar la venta de pases y reserva de clases con un checkout impecable. Sumé <strong class="ch-mark">PHP a medida</strong> para extender las funcionalidades del core, logrando una herramienta que no solo impacta visualmente, sino que gestiona el negocio de forma eficiente y escalable.</p>
+                <p class="ch-block-title">Filosofía de Diseño</p>
+                <p>La interfaz sigue una jerarquía visual clara pensada en clase, con contraste adecuado y una distribución estratégica que guía la atención hacia los <strong class="ch-mark">llamados a la acción</strong>. El enfoque fue <strong class="ch-mark">mobile-first</strong> desde el día uno, con botones touch-friendly y navegación ágil, sobre una base de código limpio y bien organizado para facilitar su lectura y escalabilidad.</p>
             </div>`,
         challenges_en: `
             <div class="ch-block">
-                <p class="ch-block-title">Visual Concept</p>
-                <p>This wasn't just about designing a website — it was about building a <strong class="ch-mark">high-performance platform</strong> for a dance studio. The palette of <strong class="ch-mark">deep blacks and vibrant greens</strong> breaks with tradition, evoking the rebellious urban energy that defines its dancers. High-contrast typography and layouts guiding users from inspiration to action.</p>
+                <p class="ch-block-title">Technical Challenge</p>
+                <p>This Digital House capstone project consolidated a <strong class="ch-mark">modular, reusable component architecture</strong> in React, each with a single responsibility. I applied advanced Tailwind CSS techniques to achieve a <strong class="ch-mark">fully responsive</strong> site with minimal load times, adding local state and microinteractions that improve the experience without sacrificing mobile performance.</p>
             </div>
             <div class="ch-block">
-                <p class="ch-block-title">Technical Architecture</p>
-                <p>This project demanded complex integration: <strong class="ch-mark">WooCommerce + FooEvents</strong> to automate class pass sales and reservations with a flawless checkout. I added <strong class="ch-mark">custom PHP</strong> to extend core functionality, creating a tool that not only makes a visual impact but manages the business efficiently and scalably.</p>
+                <p class="ch-block-title">Design Philosophy</p>
+                <p>The interface follows a clear visual hierarchy learned in class, with proper contrast and a strategic layout that guides attention toward the <strong class="ch-mark">calls to action</strong>. The approach was <strong class="ch-mark">mobile-first</strong> from day one, with touch-friendly buttons and fluid navigation, built on clean, well-organized code for easy readability and scalability.</p>
             </div>`,
-        live: 'https://estudiothepark.com/',
-        // Métricas de impacto — REEMPLAZAR con datos reales del proyecto
-        // pct = llenado del anillo (0-100); value = número que se muestra
-        metrics: [
-            { value: 300, prefix: '+', pct: 86, label: 'Entradas vendidas', label_en: 'Tickets sold' },
-            { value: 100, suffix: '%', pct: 100, label: 'Venta automatizada', label_en: 'Automated sales' },
-            { value: 2.1, suffix: 's', decimals: 1, pct: 78, label: 'Tiempo de carga', label_en: 'Load time' },
-        ],
-    },
-    {
-        title: 'Uno7Street',
-        title_en: 'Uno7Street',
-        description: 'Un proyecto de identidad visual pura. Configuré la tienda online sobre la plataforma Empretienda, centrando el impacto en una estética GRUNGE, urbana y rebelde. Me encargué íntegramente de la edición del producto y el diseño del banner principal, logrando una coherencia visual que respira la esencia "street" de la marca.',
-        description_en: 'A pure visual identity project. I set up the online store on the Empretienda platform, focusing the impact on a GRUNGE, urban and rebellious aesthetic. I was fully responsible for product editing and the design of the main banner, achieving visual coherence that breathes the "street" essence of the brand.',
-        tags: ['Empretienda', 'Figma', 'Edición Audiovisual'],
-        imgSrc: 'images/CapturaUno7Street.png',
-        challenges: `
-            <div class="ch-block">
-                <p class="ch-block-title">Producción Visual</p>
-                <p>El desafío fue transformar una tienda estándar en una <strong class="ch-mark">experiencia de marca auténtica</strong>. Mi rol fue integral: edición de producto buscando ángulos y contrastes que resalten texturas y diseño de prendas, más el <strong class="ch-mark">banner principal</strong> como pieza central que establece el tono visual GRUNGE desde el primer segundo.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Plataforma &amp; Optimización</p>
-                <p>Trabajé sobre <strong class="ch-mark">Empretienda</strong> optimizando cada recurso visual para que el sitio cargue rápido sin perder calidad ni impacto estético. Un proyecto que demuestra que <strong class="ch-mark">tecnología e identidad visual</strong> pueden trabajar juntas para potenciar un negocio de punta a punta.</p>
-            </div>`,
-        challenges_en: `
-            <div class="ch-block">
-                <p class="ch-block-title">Visual Production</p>
-                <p>The challenge was transforming a standard store into an <strong class="ch-mark">authentic brand experience</strong>. My role was integral: product editing to find angles and contrasts that highlight textures and garment design, plus the <strong class="ch-mark">main banner</strong> as the central piece that establishes the GRUNGE visual tone from the first second.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Platform &amp; Optimization</p>
-                <p>I worked on <strong class="ch-mark">Empretienda</strong>, optimizing every visual resource so the site loads fast without losing quality or aesthetic impact. A project that proves <strong class="ch-mark">technology and visual identity</strong> can work together to power a business end to end.</p>
-            </div>`,
-        live: 'https://uno7street.empretienda.com.ar/',
-        // Métricas de impacto — REEMPLAZAR con datos reales del proyecto
-        // pct = llenado del anillo (0-100); value = número que se muestra
-        metrics: [
-            { value: 35, prefix: '+', suffix: '%', pct: 35, label: 'Conversión', label_en: 'Conversion' },
-            { value: 40, prefix: '+', pct: 62, label: 'Productos editados', label_en: 'Products edited' },
-            { value: 1.5, suffix: 's', decimals: 1, pct: 88, label: 'Tiempo de carga', label_en: 'Load time' },
-        ],
+        live: 'https://cloomy-landing.vercel.app',
     },
     {
         title: 'TomixVisuals',
@@ -143,37 +129,39 @@ const PROJECTS = [
             { value: 60, suffix: 'fps', pct: 100, label: 'Animaciones fluidas', label_en: 'Smooth animations' },
         ],
     },
-    // ──────────────────────────────────────────────────────────────────────
-    // Proyectos agregados desde repos de GitHub — TEXTO PLACEHOLDER (lorem
-    // ipsum) hasta que el usuario redacte las descripciones y desafíos reales.
-    // Tags, links e imágenes (placeholder por ahora) sí son datos reales.
-    // ──────────────────────────────────────────────────────────────────────
     {
-        title: 'Cloomy',
-        title_en: 'Cloomy',
-        description: 'Landing page moderna e interactiva desarrollada como proyecto integrador durante la carrera de Desarrollo Web en Digital House. El proyecto abarca desde la conceptualización de la interfaz hasta la implementación en código, aplicando estándares de la industria para presentar la marca Cloomy mediante una navegación intuitiva, maquetación adaptativa y componentes reactivos.',
-        description_en: 'A modern, interactive landing page built as a capstone project during my Web Development studies at Digital House. It spans from interface conceptualization to full code implementation, applying industry standards to present the Cloomy brand through intuitive navigation, adaptive layouts, and reactive components.',
-        tags: ['React', 'JavaScript', 'Vite', 'Tailwind CSS'],
-        imgSrc: 'images/CapturaCloomy.png',
+        title: 'Uno7Street',
+        title_en: 'Uno7Street',
+        description: 'Un proyecto de identidad visual pura. Configuré la tienda online sobre la plataforma Empretienda, centrando el impacto en una estética GRUNGE, urbana y rebelde. Me encargué íntegramente de la edición del producto y el diseño del banner principal, logrando una coherencia visual que respira la esencia "street" de la marca.',
+        description_en: 'A pure visual identity project. I set up the online store on the Empretienda platform, focusing the impact on a GRUNGE, urban and rebellious aesthetic. I was fully responsible for product editing and the design of the main banner, achieving visual coherence that breathes the "street" essence of the brand.',
+        tags: ['Empretienda', 'Figma', 'Edición Audiovisual'],
+        imgSrc: 'images/CapturaUno7Street.png',
         challenges: `
             <div class="ch-block">
-                <p class="ch-block-title">Desafío Técnico</p>
-                <p>Este proyecto integrador de Digital House consolidó una arquitectura de <strong class="ch-mark">componentes modulares y reutilizables</strong> en React, cada uno con responsabilidad única. Apliqué técnicas avanzadas de Tailwind CSS para lograr un sitio <strong class="ch-mark">100% responsive</strong> con tiempos de carga mínimos, sumando estados locales y microinteracciones que mejoran la experiencia sin sacrificar el rendimiento en mobile.</p>
+                <p class="ch-block-title">Producción Visual</p>
+                <p>El desafío fue transformar una tienda estándar en una <strong class="ch-mark">experiencia de marca auténtica</strong>. Mi rol fue integral: edición de producto buscando ángulos y contrastes que resalten texturas y diseño de prendas, más el <strong class="ch-mark">banner principal</strong> como pieza central que establece el tono visual GRUNGE desde el primer segundo.</p>
             </div>
             <div class="ch-block">
-                <p class="ch-block-title">Filosofía de Diseño</p>
-                <p>La interfaz sigue una jerarquía visual clara pensada en clase, con contraste adecuado y una distribución estratégica que guía la atención hacia los <strong class="ch-mark">llamados a la acción</strong>. El enfoque fue <strong class="ch-mark">mobile-first</strong> desde el día uno, con botones touch-friendly y navegación ágil, sobre una base de código limpio y bien organizado para facilitar su lectura y escalabilidad.</p>
+                <p class="ch-block-title">Plataforma &amp; Optimización</p>
+                <p>Trabajé sobre <strong class="ch-mark">Empretienda</strong> optimizando cada recurso visual para que el sitio cargue rápido sin perder calidad ni impacto estético. Un proyecto que demuestra que <strong class="ch-mark">tecnología e identidad visual</strong> pueden trabajar juntas para potenciar un negocio de punta a punta.</p>
             </div>`,
         challenges_en: `
             <div class="ch-block">
-                <p class="ch-block-title">Technical Challenge</p>
-                <p>This Digital House capstone project consolidated a <strong class="ch-mark">modular, reusable component architecture</strong> in React, each with a single responsibility. I applied advanced Tailwind CSS techniques to achieve a <strong class="ch-mark">fully responsive</strong> site with minimal load times, adding local state and microinteractions that improve the experience without sacrificing mobile performance.</p>
+                <p class="ch-block-title">Visual Production</p>
+                <p>The challenge was transforming a standard store into an <strong class="ch-mark">authentic brand experience</strong>. My role was integral: product editing to find angles and contrasts that highlight textures and garment design, plus the <strong class="ch-mark">main banner</strong> as the central piece that establishes the GRUNGE visual tone from the first second.</p>
             </div>
             <div class="ch-block">
-                <p class="ch-block-title">Design Philosophy</p>
-                <p>The interface follows a clear visual hierarchy learned in class, with proper contrast and a strategic layout that guides attention toward the <strong class="ch-mark">calls to action</strong>. The approach was <strong class="ch-mark">mobile-first</strong> from day one, with touch-friendly buttons and fluid navigation, built on clean, well-organized code for easy readability and scalability.</p>
+                <p class="ch-block-title">Platform &amp; Optimization</p>
+                <p>I worked on <strong class="ch-mark">Empretienda</strong>, optimizing every visual resource so the site loads fast without losing quality or aesthetic impact. A project that proves <strong class="ch-mark">technology and visual identity</strong> can work together to power a business end to end.</p>
             </div>`,
-        live: 'https://cloomy-landing.vercel.app',
+        live: 'https://uno7street.empretienda.com.ar/',
+        // Métricas de impacto — REEMPLAZAR con datos reales del proyecto
+        // pct = llenado del anillo (0-100); value = número que se muestra
+        metrics: [
+            { value: 35, prefix: '+', suffix: '%', pct: 35, label: 'Conversión', label_en: 'Conversion' },
+            { value: 40, prefix: '+', pct: 62, label: 'Productos editados', label_en: 'Products edited' },
+            { value: 1.5, suffix: 's', decimals: 1, pct: 88, label: 'Tiempo de carga', label_en: 'Load time' },
+        ],
     },
     {
         title: 'Proyecto Integrador Frontend (Digital House)',
