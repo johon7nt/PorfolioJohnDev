@@ -17,8 +17,8 @@
     function layout() {
         const width = root.clientWidth;
         perRow = width >= 860 ? 8 : width >= 480 ? 4 : 2;
-        size = Math.min(perRow === 2 ? 160 : 180, (width - 44) / (1 + (perRow - 1) * 0.84));
-        const step = size * 0.84;
+        size = Math.min(perRow === 2 ? 160 : 180, (width - 44) / (1 + (perRow - 1) * 0.88));
+        const step = size * 0.88;
         const rows = Math.ceil(cards.length / perRow);
         const rowHeight = size * 1.2 + 22;
         root.style.height = `${rows * rowHeight + 30}px`;

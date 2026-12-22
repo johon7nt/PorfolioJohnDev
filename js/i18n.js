@@ -5,7 +5,7 @@ const TRANSLATIONS = {
         'nav-servicios':    'Servicios',
         'nav-proyectos':    'Proyectos',
         'nav-faq':          'FAQ',
-        'nav-sobre-mi':     'Sobre Mí',
+        'nav-sobre-mi':     'Sobre mí',
         'nav-contacto':     'Contacto',
         'menu-toggle-open':  'Menú',
         'menu-toggle-close': 'Cerrar',
@@ -27,8 +27,8 @@ const TRANSLATIONS = {
         'svc2-desc':        "E-commerce con WooCommerce, pasarelas de pago integradas y gestión de inventario.",
         'svc3-title':       "Mantenimiento y consultoría",
         'svc3-desc':        "Actualizaciones, velocidad, seguridad, SEO y asesoramiento para optimizar tu presencia online.",
-        'about-tag':        'Sobre Mí',
-        'about-title':      'Quién Soy',
+        'about-tag':        'Sobre mí',
+        'about-title':      'Quién soy',
         'about-p1':         "Soy asesor comercial técnico B2B en el segmento Mid Market de Lenovo IDG y desarrollador front-end freelance. Esa combinación me permite entender la tecnología, traducirla en valor para el negocio y también construirla. Desarrollo sitios corporativos y tiendas e-commerce a medida con WordPress, WooCommerce, React y JavaScript, siempre con foco en diseño responsive y experiencia de usuario.",
         'stat-proyectos':   'Proyectos',
         'stat-exp':         'Años de exp.',
@@ -48,7 +48,7 @@ const TRANSLATIONS = {
         'pc-status': 'Disponible',
         'pc-contact': 'Contactame',
         'stack-tag':        'Tecnologías',
-        'stack-title':      'Stack Tecnológico',
+        'stack-title':      'Stack tecnológico',
         'stack-subtitle':   'Herramientas con las que construyo experiencias digitales de calidad',
         'proj-visit': 'Visitar sitio',
         'proj-past': 'Trabajos anteriores',
@@ -56,7 +56,7 @@ const TRANSLATIONS = {
         'proj0-headline': 'Sitio web para una cadena de peluquerías',
         'proj3-headline': 'Web para una agencia de marketing digital',
         'proj-tag':         'Portfolio',
-        'proj-title':       'Proyectos Destacados',
+        'proj-title':       'Proyectos destacados',
         'proj-subtitle':    'Una selección de trabajos que demuestran mi enfoque y capacidades',
         'proj-more-btn':    'Ver más proyectos',
         'ap-title':         'Todos los Proyectos',
@@ -72,7 +72,7 @@ const TRANSLATIONS = {
         'proj3-title':      'TomixVisuals',
         'proj3-desc':       'Página para agencia de marketing digital de alto impacto y estética',
         'faq-tag':          'Preguntas',
-        'faq-title':        'Preguntas Frecuentes',
+        'faq-title':        'Preguntas frecuentes',
         'faq-subtitle':     'Todo lo que necesitás saber antes de comenzar',
         'faq1-q':           '¿Cuánto tiempo tarda un proyecto?',
         'faq1-a':           'Depende del alcance. Una <strong>landing page</strong>: 2-3 semanas. Un <strong>sitio web completo</strong>: 3-5 semanas. Un <strong>e-commerce completo</strong>: 4-8 semanas. Siempre defino plazos claros antes de comenzar para que puedas planificar tu lanzamiento.',
@@ -83,13 +83,13 @@ const TRANSLATIONS = {
         'faq4-q':           '¿Cuál es el presupuesto aproximado?',
         'faq4-a':           "El presupuesto depende del alcance. Contame tu proyecto y te envío una propuesta.",
         'faq5-q':           '¿También te encargás del diseño visual?',
-        'faq5-a':           'Sí, ofrezco una <strong>solución integral</strong>; puedo encargarme de la edición de video, imágenes y diseño de marca para asegurar que tu web tenga una identidad visual coherente. Al ser servicios que requieren una producción adicional al desarrollo web, su inclusión se verá reflejada en el presupuesto final según la cantidad y complejidad del material.',
+        'faq5-a':           'Sí, ofrezco una <strong>solución integral</strong>. Puedo encargarme de la edición de video, imágenes y diseño de marca para asegurar que tu web tenga una identidad visual coherente. Al ser servicios que requieren una producción adicional al desarrollo web, su inclusión se verá reflejada en el presupuesto final según la cantidad y complejidad del material.',
         'cta-pill':         '¿Listo para empezar?',
         'cta-title':        'Tu próxima web puede <br><span class="gradient-text">impresionar así</span>',
         'cta-subtitle':     'Trabajemos juntos para crear una presencia digital que convierta visitantes en clientes reales.',
         'cta-btn':          'Quiero mi web',
         'contact-tag':      'Contacto',
-        'contact-title':    'Hablemos de tu Proyecto',
+        'contact-title':    'Hablemos de tu proyecto',
         'contact-subtitle': 'Contame sobre tu idea y te respondo en menos de 24 horas',
         'label-name':       'Nombre <span class="required" aria-hidden="true">*</span>',
         'label-email':      'Email <span class="required" aria-hidden="true">*</span>',
@@ -98,7 +98,8 @@ const TRANSLATIONS = {
         'ph-name':          'Tu nombre completo',
         'ph-email':         'tu@email.com',
         'ph-empresa':       'Nombre de tu empresa o proyecto',
-        'ph-mensaje':       'Contame sobre tu proyecto: ¿qué tipo de sitio necesitás? ¿Que objetivos tienes con el mismo?',
+        'ph-mensaje':       'Contame sobre tu proyecto: ¿qué tipo de sitio necesitás? ¿Qué objetivos tenés para el proyecto?',
+        'footer-copy':      '&copy; 2026 JohnDev. Todos los derechos reservados.',
         'submit-btn':       'Enviar Mensaje',
         'form-success':     '¡Mensaje enviado! Te responderé a la brevedad.',
         'contact-direct':   '¿Preferís hablar directo?',
@@ -111,7 +112,6 @@ const TRANSLATIONS = {
         'pp-visit':         'Visitar sitio',
         'pp-prev':          '← Proyecto anterior',
         'pp-next':          'Siguiente proyecto →',
-        'footer-copy':      '&copy; 2026 JuanCruzRomero. Todos los derechos reservados.',
     },
     en: {
         'nav-servicios':    'Services',
@@ -211,6 +211,7 @@ const TRANSLATIONS = {
         'ph-email':         'you@email.com',
         'ph-empresa':       'Name of your company or project',
         'ph-mensaje':       'Tell me about your project: What type of website do you need? What are your goals for it?',
+        'footer-copy':      '&copy; 2026 JohnDev. All rights reserved.',
         'submit-btn':       'Send Message',
         'form-success':     "Message sent! I'll get back to you shortly.",
         'contact-direct':   'Prefer to talk directly?',
@@ -223,7 +224,6 @@ const TRANSLATIONS = {
         'pp-visit':         'Visit site',
         'pp-prev':          '← Previous project',
         'pp-next':          'Next project →',
-        'footer-copy':      '&copy; 2026 JuanCruzRomero. All rights reserved.',
     },
 };
 
@@ -269,7 +269,9 @@ const TRANSLATIONS = {
             smToggle.setAttribute('aria-label', label);
         }
 
-        langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
+        // el botón nombra el idioma al que se cambia
+        langBtn.querySelector('.fab-lang-text').textContent = lang === 'es' ? 'English' : 'Español';
+        langBtn.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
         document.documentElement.lang = lang === 'es' ? 'es' : 'en';
         localStorage.setItem('lang', lang);
     }

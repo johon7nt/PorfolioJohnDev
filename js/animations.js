@@ -122,7 +122,7 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
     const ctx = canvas.getContext('2d');
 
     // Config — igual a la usage example del componente original
-    const SPARK_COLOR = '#fff';
+    const sparkColor = () => (document.documentElement.dataset.theme === 'light' ? '#6d4aff' : '#fff');
     const SPARK_SIZE   = 10;
     const SPARK_RADIUS = 15;
     const SPARK_COUNT  = 8;
@@ -169,7 +169,7 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
             const x2 = spark.x + (distance + lineLength) * Math.cos(spark.angle);
             const y2 = spark.y + (distance + lineLength) * Math.sin(spark.angle);
 
-            ctx.strokeStyle = SPARK_COLOR;
+            ctx.strokeStyle = sparkColor();
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(x1, y1);
@@ -368,9 +368,7 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
 
     const DIRECTION         = 'diagonal';
     const SPEED              = 0.4;
-    const BORDER_COLOR       = 'rgba(255, 255, 255, 0.07)';
     const SQUARE_SIZE        = 44;
-    const HOVER_FILL_COLOR   = 'rgba(0, 122, 255, 0.18)';
     const HOVER_TRAIL_AMOUNT = 4;
 
     const gridOffset = { x: 0, y: 0 };
@@ -385,6 +383,7 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
 
     function drawGrid() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const light = document.documentElement.dataset.theme === 'light';
 
         const offsetX = ((gridOffset.x % SQUARE_SIZE) + SQUARE_SIZE) % SQUARE_SIZE;
         const offsetY = ((gridOffset.y % SQUARE_SIZE) + SQUARE_SIZE) % SQUARE_SIZE;
@@ -401,12 +400,12 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
                 const alpha = cellOpacities.get(cellKey);
                 if (alpha) {
                     ctx.globalAlpha = alpha;
-                    ctx.fillStyle = HOVER_FILL_COLOR;
+                    ctx.fillStyle = light ? 'rgba(109, 74, 255, 0.22)' : 'rgba(0, 122, 255, 0.18)';
                     ctx.fillRect(sx, sy, SQUARE_SIZE, SQUARE_SIZE);
                     ctx.globalAlpha = 1;
                 }
 
-                ctx.strokeStyle = BORDER_COLOR;
+                ctx.strokeStyle = light ? 'rgba(76, 48, 180, 0.2)' : 'rgba(255, 255, 255, 0.07)';
                 ctx.strokeRect(sx, sy, SQUARE_SIZE, SQUARE_SIZE);
             }
         }
@@ -417,7 +416,7 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
             Math.sqrt(canvas.width ** 2 + canvas.height ** 2) / 2
         );
         gradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0.35)');
+        gradient.addColorStop(1, light ? 'rgba(109, 74, 255, 0.12)' : 'rgba(0, 0, 0, 0.35)');
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }

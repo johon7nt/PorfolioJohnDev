@@ -22,6 +22,13 @@
         fps: 30,
     };
 
+    const THEMES = {
+        dark: { waveColor: '#a855f7', background: '#0a0a0a', light: 0 },
+        light: { waveColor: '#a855f7', background: '#f4f3fa', light: 1 },
+    };
+    const applyTheme = () => Object.assign(CONFIG, THEMES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark']);
+    applyTheme();
+
     const VERTEX = `#version 300 es
     in vec2 aPosition;
     void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }`;
@@ -78,7 +85,7 @@
     precision highp int;
     uniform sampler2D uField;
     uniform ivec2 uFieldSize;
-    uniform float uCellDevice, uLevels;
+    uniform float uCellDevice, uLevels, uLight;
     uniform vec3 uWave, uBackground;
     out vec4 outColor;
 
@@ -101,6 +108,12 @@
         vec4 s = texelFetch(uField, min(cell, uFieldSize - 1), 0);
         float f = s.r + s.g / 255.0;
         float t = bayer(cell & 7) - 0.25;
+        if (uLight > 0.5) {
+            // modo día: las mismas ondas, en violeta sobre fondo claro
+            float level = floor(clamp(f * 1.9 + t / uLevels, 0.0, 1.0) * uLevels + 0.5) / uLevels;
+            outColor = vec4(toSrgb(mix(uBackground, uWave, level * 0.75)), 1.0);
+            return;
+        }
         float base = dot(uBackground, vec3(0.2126, 0.7152, 0.0722));
         vec3 offset = (uWave - vec3(base)) * f + t / uLevels;
         offset -= mix(0.2, 0.0, smoothstep(0.45, 0.8, dot(uBackground + offset, vec3(0.2126, 0.7152, 0.0722))));
@@ -176,6 +189,7 @@
         gl.uniform2i(dither.u('uFieldSize'), cols, rows);
         gl.uniform1f(dither.u('uCellDevice'), CONFIG.pixelSize);
         gl.uniform1f(dither.u('uLevels'), CONFIG.colorNum - 1);
+        gl.uniform1f(dither.u('uLight'), CONFIG.light);
         gl.uniform3fv(dither.u('uWave'), toLinear(CONFIG.waveColor));
         gl.uniform3fv(dither.u('uBackground'), toLinear(CONFIG.background));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -191,6 +205,7 @@
     }
 
     window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('themechange', () => { applyTheme(); render(); });
 
     resize();
     if (!reduce) requestAnimationFrame(frame);

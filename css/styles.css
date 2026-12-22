@@ -2853,8 +2853,8 @@ img[src$="TheParkLogo.png"] { object-position: center !important; }
     will-change: transform;
 }
 .stack-item img { width: calc(var(--size, 160px) * 0.36); height: calc(var(--size, 160px) * 0.36); object-fit: contain; }
-.stack-item span { font-size: clamp(0.92rem, 1.2vw, 1.1rem); font-weight: 700; color: var(--text-primary); }
-.stack-item small { max-width: calc(var(--size, 160px) * 0.66); font-size: 0.74rem; line-height: 1.3; color: var(--text-muted); }
+.stack-item span { font-size: clamp(0.78rem, calc(var(--size, 160px) * 0.105), 1.05rem); font-weight: 700; color: var(--text-primary); }
+.stack-item small { max-width: calc(var(--size, 160px) * 0.62); font-size: clamp(0.6rem, calc(var(--size, 160px) * 0.068), 0.72rem); line-height: 1.3; color: var(--text-muted); }
 
 /* ================================================
    TODOS LOS PROYECTOS: FlowingMenu (React Bits)
@@ -2967,3 +2967,98 @@ img.img-skel {
 @media (prefers-reduced-motion: reduce) {
     html.skel *, img.img-skel { animation: none !important; }
 }
+
+/* Botón de idioma: ícono de mundo + nombre del idioma */
+.fab-group { align-items: flex-end; }
+.fab-lang { width: auto; gap: 7px; padding: 0 16px 0 14px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; letter-spacing: 0; color: var(--text-primary); }
+
+/* Nombre en el hero: discreto, para no competir con el título */
+.hero-name { margin-bottom: 10px; font-size: clamp(1.1rem, 1.6vw, 1.45rem); font-weight: 500; letter-spacing: 0.02em; color: var(--text-muted); }
+
+/* ================================================
+   BOTÓN DE TEMA (arriba a la derecha)
+   ================================================ */
+.theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 950;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--surface-border);
+    background: var(--surface);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.theme-toggle .icon-moon, html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+/* con la barra superior, va a la izquierda del botón de menú */
+@media (max-width: 1199px), (max-height: 639px) {
+    .theme-toggle { top: 8px; right: calc(max(20px, 3vw) + 102px); width: 40px; height: 40px; }
+}
+
+/* ================================================
+   MODO DÍA
+   ================================================ */
+html[data-theme="light"] {
+    color-scheme: light;
+    --bg-primary: #F4F3FA;
+    --bg-secondary: #ECEAF4;
+    --bg-tertiary: #E4E1EF;
+    --bg-card: #FFFFFF;
+    --text-primary: #15121F;
+    --text-secondary: #2C2839;
+    --text-muted: #55506A;
+    --accent-text: #0058C2;
+    --glass-bg: rgba(21, 18, 31, 0.04);
+    --glass-bg-md: rgba(21, 18, 31, 0.07);
+    --glass-border: rgba(21, 18, 31, 0.14);
+    --shadow-sm: 0 2px 8px rgba(40, 30, 80, 0.10);
+    --shadow-md: 0 4px 24px rgba(40, 30, 80, 0.12);
+    --shadow-lg: 0 8px 40px rgba(40, 30, 80, 0.16);
+    --surface: rgba(255, 255, 255, 0.94);
+    --surface-border: rgba(21, 18, 31, 0.10);
+    --surface-shadow: 0 18px 45px rgba(50, 35, 100, 0.10);
+}
+html[data-theme="light"] .global-bg { background: #f4f3fa; }
+html[data-theme="light"] #dither-bg { opacity: 0.6; }
+html[data-theme="light"] .global-bg::after { background: rgba(244, 243, 250, 0.2); }
+html[data-theme="light"] .s-clear { background: transparent; }
+html[data-theme="light"] .s-glass { background: transparent; border-color: transparent; }
+html[data-theme="light"] .navbar.scrolled { background: linear-gradient(to bottom, rgba(244, 243, 250, 0.97) 45%, rgba(244, 243, 250, 0)); }
+@media (min-width: 1200px) and (min-height: 640px) { html[data-theme="light"] .navbar.scrolled { background: none; } }
+html[data-theme="light"] .staggered-menu-panel { background: rgba(255, 255, 255, 0.97); }
+html[data-theme="light"] :is(.fab, .proj-topbar.scrolled) { background: rgba(255, 255, 255, 0.94); }
+html[data-theme="light"] .pblock { background: #fff; }
+html[data-theme="light"] .service-card.service-card-featured { background: #eef5ff; }
+html[data-theme="light"] .stack-item { background: radial-gradient(circle at 50% 0%, rgba(var(--brand), 0.22), transparent 70%), #fff; border-color: #cfc9e4; box-shadow: 0 12px 28px rgba(50, 35, 100, 0.16); }
+html[data-theme="light"] :is(.all-projects-page, .all-projects-page .proj-topbar, .proj-loader) { background: #f4f3fa; }
+html[data-theme="light"] :is(.all-projects-page .proj-topbar, .fm-item) { border-color: rgba(21, 18, 31, 0.14); }
+html[data-theme="light"] .fm-status { color: #1b7a36; }
+html[data-theme="light"] .fm-status.is-offline { color: var(--text-muted); }
+html[data-theme="light"] .fm-band { background: #15121f; color: #fff; }
+/* el monograma y el ícono de GitHub son blancos */
+html[data-theme="light"] :is(.nav-logo-img, .footer-logo img, .proj-loader-mark img, .stack-item img[alt*="GitHub"], .stack-item img[src*="github"]) { filter: invert(1) brightness(0.2); }
+html[data-theme="light"].skel :is(h1, h2, h3, p, blockquote, label, .section-tag, .hero-badge) { background: linear-gradient(transparent 22%, #d9d6e6 22% 78%, transparent 78%) 0 0 / 100% 1lh repeat-y !important; }
+html[data-theme="light"].skel :is(.btn, .tech-tags span, .side-nav a, .side-socials a, .fab, .folder, .stack-item, .past-card, .hero-floating-badge, .project-badge) { background: #d9d6e6 !important; }
+html[data-theme="light"] img.img-skel { background: linear-gradient(100deg, #e2dfee 30%, #f1eff8 50%, #e2dfee 70%) 0 0 / 250% 100%; }
+html[data-theme="light"] :is(.hero-floating-badge, .project-badge, .pp-back) { background: rgba(255, 255, 255, 0.95); color: var(--text-primary); border-color: rgba(21, 18, 31, 0.14); box-shadow: 0 10px 26px rgba(50, 35, 100, 0.16); }
+html[data-theme="light"] .hero-floating-badge small { color: var(--text-muted); }
+html[data-theme="light"] .project-badge.is-offline { color: var(--text-muted); background: #ecebf2; }
+html[data-theme="light"] :is(.btn-glass, .pblock-actions .btn-glass) { border-color: rgba(21, 18, 31, 0.28); }
+html[data-theme="light"] .stack-item img[style*="invert"] { filter: none !important; }
+html[data-theme="light"] .pblocks.is-stacking .pblock { box-shadow: 0 -10px 30px rgba(50, 35, 100, 0.12); }
+html[data-theme="light"] .profile-card { --pc-holo: 0.55; }
+html[data-theme="light"] .profile-card :is(.profile-card__contact) { background: #ecebf4; color: #15121f; box-shadow: inset 0 0 0 1px rgba(21, 18, 31, 0.12); }
+html[data-theme="light"] .profile-card__body { background: #fff; box-shadow: 0 30px 60px -20px rgba(50, 35, 100, 0.3), 0 0 60px -20px rgba(168, 85, 247, 0.35), inset 0 0 0 1px rgba(21, 18, 31, 0.08); }
+html[data-theme="light"] .pp-shapegrid-tint { background: rgba(244, 243, 250, 0.2); }
+html[data-theme="light"] .pp-hero-gradient { background: linear-gradient(180deg, rgba(244, 243, 250, 0) 25%, rgba(244, 243, 250, 0.85) 68%, #f4f3fa 100%); }
+html[data-theme="light"] .pp-title { text-shadow: none; }
+html[data-theme="light"] .pp-kicker { color: var(--accent-text); }
+/* con la barra superior el botón va por encima de ella y se oculta con el menú abierto */
+@media (max-width: 1199px), (max-height: 639px) { .theme-toggle { z-index: 1001; } }
+body:has(.staggered-menu-wrapper[data-open]) .theme-toggle { display: none; }
