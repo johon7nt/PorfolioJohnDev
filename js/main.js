@@ -171,6 +171,34 @@ const PROJECTS = [
     },
     {
         status: 'online',
+        title: 'Portfolio Personal',
+        title_en: 'Personal Portfolio',
+        description: 'Este mismo sitio: un portfolio personal construido 100% con HTML, CSS y JavaScript vanilla, sin frameworks ni dependencias. Incluye páginas de caso de estudio individuales para cada proyecto, animaciones y efectos interactivos hechos a medida en JS puro, y soporte completo bilingüe en español e inglés.',
+        description_en: 'This very site: a personal portfolio built 100% with vanilla HTML, CSS, and JavaScript, with no frameworks or dependencies. It includes individual case-study pages for each project, custom interactive animations and effects built in plain JS, and full Spanish/English bilingual support.',
+        tags: ['HTML5', 'CSS3', 'JavaScript Vanilla'],
+        imgSrc: 'images/PortadaPortfolio.webp',
+        challenges: `
+            <div class="ch-block">
+                <p class="ch-block-title">Desafío Técnico</p>
+                <p>El mayor desafío fue portar efectos de librerías como React Bits, Aceternity UI y Framer Motion a <strong class="ch-mark">JavaScript vanilla puro</strong>, sin sumar ni una sola dependencia. Eso significó reconstruir animaciones de scroll, partículas en canvas y transiciones tipo GSAP usando solo <strong class="ch-mark">requestAnimationFrame, transiciones CSS y matemática pura</strong> — incluyendo detectar y corregir un bug de feedback loop que causaba temblor en los efectos de scroll.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Filosofía de Diseño</p>
+                <p>Estética oscura con glassmorphism, inspirada en el lenguaje de movimiento de Apple: curvas de easing cuidadas, jerarquía tipográfica clara y microinteracciones en cada sección. Todo el contenido está disponible en <strong class="ch-mark">español e inglés</strong>, y cada efecto respeta <strong class="ch-mark">prefers-reduced-motion</strong> y se adapta a mobile sin perder personalidad.</p>
+            </div>`,
+        challenges_en: `
+            <div class="ch-block">
+                <p class="ch-block-title">Technical Challenge</p>
+                <p>The biggest challenge was porting effects from libraries like React Bits, Aceternity UI, and Framer Motion into <strong class="ch-mark">pure vanilla JavaScript</strong>, without adding a single dependency. That meant rebuilding scroll animations, canvas particle effects, and GSAP-style transitions using only <strong class="ch-mark">requestAnimationFrame, CSS transitions, and plain math</strong> — including tracking down and fixing a feedback-loop bug that caused jitter in the scroll effects.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Design Philosophy</p>
+                <p>A dark glassmorphism aesthetic inspired by Apple's motion language: carefully tuned easing curves, clear typographic hierarchy, and microinteractions throughout. The whole site is available in <strong class="ch-mark">Spanish and English</strong>, and every effect respects <strong class="ch-mark">prefers-reduced-motion</strong> and adapts gracefully to mobile without losing personality.</p>
+            </div>`,
+        live: 'https://github.com/johon7nt/PorfolioJohnDev',
+    },
+    {
+        status: 'online',
         title: 'Cloomy',
         title_en: 'Cloomy',
         description: 'Landing page moderna e interactiva desarrollada como proyecto integrador durante la carrera de Desarrollo Web en Digital House. El proyecto abarca desde la conceptualización de la interfaz hasta la implementación en código, aplicando estándares de la industria para presentar la marca Cloomy mediante una navegación intuitiva, maquetación adaptativa y componentes reactivos.',
@@ -224,34 +252,6 @@ const PROJECTS = [
                 <p>The markup uses <strong class="ch-mark">semantic HTML5 tags</strong> (header, nav, main, section, footer) for structured reading by screen readers and browsers. The approach was <strong class="ch-mark">mobile-first</strong>, with clean breakpoints and touch-friendly buttons, meant as a solid demonstration of standard web fundamentals before layering on frameworks.</p>
             </div>`,
         live: 'https://test-task-juan-cruz-romero.vercel.app',
-    },
-    {
-        status: 'online',
-        title: 'Portfolio Personal',
-        title_en: 'Personal Portfolio',
-        description: 'Este mismo sitio: un portfolio personal construido 100% con HTML, CSS y JavaScript vanilla, sin frameworks ni dependencias. Incluye páginas de caso de estudio individuales para cada proyecto, animaciones y efectos interactivos hechos a medida en JS puro, y soporte completo bilingüe en español e inglés.',
-        description_en: 'This very site: a personal portfolio built 100% with vanilla HTML, CSS, and JavaScript, with no frameworks or dependencies. It includes individual case-study pages for each project, custom interactive animations and effects built in plain JS, and full Spanish/English bilingual support.',
-        tags: ['HTML5', 'CSS3', 'JavaScript Vanilla'],
-        imgSrc: 'images/CapturaPortfolio.png',
-        challenges: `
-            <div class="ch-block">
-                <p class="ch-block-title">Desafío Técnico</p>
-                <p>El mayor desafío fue portar efectos de librerías como React Bits, Aceternity UI y Framer Motion a <strong class="ch-mark">JavaScript vanilla puro</strong>, sin sumar ni una sola dependencia. Eso significó reconstruir animaciones de scroll, partículas en canvas y transiciones tipo GSAP usando solo <strong class="ch-mark">requestAnimationFrame, transiciones CSS y matemática pura</strong> — incluyendo detectar y corregir un bug de feedback loop que causaba temblor en los efectos de scroll.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Filosofía de Diseño</p>
-                <p>Estética oscura con glassmorphism, inspirada en el lenguaje de movimiento de Apple: curvas de easing cuidadas, jerarquía tipográfica clara y microinteracciones en cada sección. Todo el contenido está disponible en <strong class="ch-mark">español e inglés</strong>, y cada efecto respeta <strong class="ch-mark">prefers-reduced-motion</strong> y se adapta a mobile sin perder personalidad.</p>
-            </div>`,
-        challenges_en: `
-            <div class="ch-block">
-                <p class="ch-block-title">Technical Challenge</p>
-                <p>The biggest challenge was porting effects from libraries like React Bits, Aceternity UI, and Framer Motion into <strong class="ch-mark">pure vanilla JavaScript</strong>, without adding a single dependency. That meant rebuilding scroll animations, canvas particle effects, and GSAP-style transitions using only <strong class="ch-mark">requestAnimationFrame, CSS transitions, and plain math</strong> — including tracking down and fixing a feedback-loop bug that caused jitter in the scroll effects.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Design Philosophy</p>
-                <p>A dark glassmorphism aesthetic inspired by Apple's motion language: carefully tuned easing curves, clear typographic hierarchy, and microinteractions throughout. The whole site is available in <strong class="ch-mark">Spanish and English</strong>, and every effect respects <strong class="ch-mark">prefers-reduced-motion</strong> and adapts gracefully to mobile without losing personality.</p>
-            </div>`,
-        live: 'https://github.com/johon7nt/PorfolioJohnDev',
     },
 ];
 
