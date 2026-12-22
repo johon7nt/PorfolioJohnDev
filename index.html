@@ -10,7 +10,8 @@
     <meta property="og:description" content="Elevando la presencia online de negocios con soluciones escalables y vistosas.">
     <meta property="og:type" content="website">
     <title>JohnDev | Desarrollador Front-End</title>
-    <link rel="icon" type="image/png" href="images/FotoIcon.png">
+    <link rel="icon" type="image/png" href="images/FaviconJD.png">
+    <link rel="preload" as="image" href="images/LogoJD.png">
 
     <!-- Google Fonts: Inter + Roboto Flex (variable, para el efecto VariableProximity del CTA) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,26 +21,22 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/profile-card.css">
+    <script>document.documentElement.classList.add('skel');</script>
+    <script src="js/skeleton.js"></script>
 </head>
 <body>
 
     <!-- Barra de progreso de scroll -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Aura que sigue al cursor (solo desktop) -->
-    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
     <!-- Chispas al hacer click (ClickSpark, portado a canvas vanilla) -->
     <canvas class="click-spark" id="click-spark" aria-hidden="true"></canvas>
 
     <!-- Fondo global fijo (visible en toda la página) -->
-    <div class="global-bg" id="global-bg" aria-hidden="true">
-        <div class="g-orb g-orb-1"></div>
-        <div class="g-orb g-orb-2"></div>
-        <div class="g-orb g-orb-3"></div>
-        <div class="g-orb g-orb-4"></div>
-        <div class="g-grid"></div>
-        <div class="g-noise"></div>
+    <div class="global-bg" aria-hidden="true">
+        <canvas id="dither-bg"></canvas>
     </div>
 
     <!-- ==============================
@@ -56,7 +53,7 @@
         <header class="navbar staggered-menu-header" id="navbar" role="banner" aria-label="Navegación principal">
             <div class="nav-container">
                 <a href="#hero" class="nav-logo" aria-label="Inicio - Juan Cruz Romero">
-                    <img src="images/FotoIcon.png" alt="Juan Cruz Romero" class="nav-logo-img">
+                    <img src="images/LogoJD.png" alt="Juan Cruz Romero" class="nav-logo-img">
                 </a>
 
                 <button class="sm-toggle" id="sm-toggle" type="button"
@@ -124,6 +121,35 @@
     </div>
 
 
+    <nav class="side-nav" aria-label="Secciones">
+        <ul role="list">
+            <li><a href="#servicios" data-i18n="nav-servicios">Servicios</a></li>
+            <li><a href="#sobre-mi" data-i18n="nav-sobre-mi">Sobre Mí</a></li>
+            <li><a href="#proyectos" data-i18n="nav-proyectos">Proyectos</a></li>
+            <li><a href="#faq" data-i18n="nav-faq">FAQ</a></li>
+            <li><a href="#contacto" data-i18n="nav-contacto">Contacto</a></li>
+        </ul>
+        <div class="side-socials">
+            <a href="https://www.linkedin.com/in/juan-cruz-romero/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+            <a href="https://www.instagram.com/john_7nt/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+            <a href="https://github.com/johon7nt" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+        </div>
+    </nav>
+
     <!-- ==============================
         1. HERO SECTION
     ================================= -->
@@ -145,6 +171,8 @@
                 </p>
 
                 <div class="hero-buttons animate-fade-up" style="--delay: 0.3s">
+                    <a href="#proyectos" class="btn btn-primary" data-i18n="hero-cta-projects">Ver proyectos</a>
+
                     <a href="https://www.linkedin.com/in/juan-cruz-romero/"
                        target="_blank"
                        rel="noopener noreferrer"
@@ -214,88 +242,53 @@
                 <p class="section-subtitle" data-i18n="svc-subtitle">Soluciones digitales completas para llevar tu negocio al siguiente nivel</p>
             </div>
 
-            <div class="svc-wrap" id="svc-wrap">
-                <button class="svc-arrow svc-prev" id="svc-prev" aria-label="Servicio anterior">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <div class="folder-wrap" id="svc-folder">
+                <button type="button" class="folder" aria-expanded="false" aria-controls="folder-cards">
+                    <span class="folder-back" aria-hidden="true"></span>
+                    <span class="folder-paper" aria-hidden="true"></span>
+                    <span class="folder-paper" aria-hidden="true"></span>
+                    <span class="folder-paper" aria-hidden="true"></span>
+                    <span class="folder-front">
+                        <img src="images/LogoJD.png" alt="">
+                        <span data-i18n="svc-title">Servicios</span>
+                    </span>
                 </button>
-
-                <div class="svc-viewport">
-                    <div class="svc-track" id="svc-track">
-
-                        <div class="svc-slide is-active">
-                            <article class="service-card glass-card reveal" aria-label="Desarrollo Web desde cero">
-                                <div class="service-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                                </div>
-                                <h3 data-i18n="svc1-title">Desarrollo Web Desde Cero</h3>
-                                <p data-i18n="svc1-desc">Sitios profesionales diseñados a medida para tu negocio, con código limpio y escalable</p>
-                                <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>React</span><span>WordPress</span></div>
-                            </article>
+                <p class="folder-hint" data-i18n="folder-open">Abrí la carpeta para ver mis servicios</p>
+                <div class="folder-cards" id="folder-cards">
+                    <div class="folder-grid">
+                        <div class="folder-item">
+                            <article class="service-card glass-card" aria-label="Webs a medida">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <h3 data-i18n="svc1-title">Webs a medida</h3>
+                            <p data-i18n="svc1-desc">Sitios desde cero, landing pages y rediseño, con código limpio y escalable.</p>
+                            <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>React</span><span>WordPress</span><span>Figma</span><span>Elementor</span></div>
+                        </article>
                         </div>
-
-                        <div class="svc-slide">
-                            <article class="service-card glass-card reveal" aria-label="E-commerce y tiendas online">
-                                <div class="service-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                                </div>
-                                <h3 data-i18n="svc2-title">E-commerce</h3>
-                                <p data-i18n="svc2-desc">Tiendas online completas con pasarelas de pago integradas y gestión de inventario</p>
-                                <div class="tech-tags"><span>WordPress</span><span>WooCommerce</span><span>Elementor</span></div>
-                            </article>
+                        <div class="folder-item">
+                            <article class="service-card glass-card" aria-label="Tiendas online">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            </div>
+                            <h3 data-i18n="svc2-title">Tiendas online</h3>
+                            <p data-i18n="svc2-desc">E-commerce con WooCommerce, pasarelas de pago integradas y gestión de inventario.</p>
+                            <div class="tech-tags"><span>WordPress</span><span>WooCommerce</span><span>Elementor</span></div>
+                        </article>
                         </div>
-
-                        <div class="svc-slide">
-                            <article class="service-card glass-card reveal" aria-label="Mantenimiento WordPress">
-                                <div class="service-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                                </div>
-                                <h3 data-i18n="svc3-title">Mantenimiento WordPress</h3>
-                                <p data-i18n="svc3-desc">Actualizaciones, optimización de velocidad, seguridad y soporte técnico continuo</p>
-                                <div class="tech-tags"><span>WordPress</span><span>PHP</span></div>
-                            </article>
+                        <div class="folder-item">
+                            <article class="service-card glass-card service-card-featured" aria-label="Mantenimiento y consultoría">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            </div>
+                            <h3 data-i18n="svc3-title">Mantenimiento y consultoría</h3>
+                            <p data-i18n="svc3-desc">Actualizaciones, velocidad, seguridad, SEO y asesoramiento para optimizar tu presencia online.</p>
+                            <div class="tech-tags"><span>WordPress</span><span>PHP</span><span>SEO</span><span>Analytics</span></div>
+                        </article>
                         </div>
-
-                        <div class="svc-slide">
-                            <article class="service-card glass-card reveal" aria-label="Landing Pages de alta conversión">
-                                <div class="service-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                                </div>
-                                <h3 data-i18n="svc4-title">Landing Pages</h3>
-                                <p data-i18n="svc4-desc">Páginas de alta conversión para campañas, eventos y lanzamientos de productos</p>
-                                <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>React</span></div>
-                            </article>
-                        </div>
-
-                        <div class="svc-slide">
-                            <article class="service-card glass-card reveal" aria-label="Rediseño de sitios web">
-                                <div class="service-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                                </div>
-                                <h3 data-i18n="svc5-title">Rediseño Web</h3>
-                                <p data-i18n="svc5-desc">Modernización de sitios existentes con tecnologías actuales y diseño renovado</p>
-                                <div class="tech-tags"><span>React</span><span>Figma</span><span>Elementor</span></div>
-                            </article>
-                        </div>
-
-                        <div class="svc-slide">
-                            <article class="service-card glass-card reveal service-card-featured" aria-label="Consultoría Digital">
-                                <div class="service-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                </div>
-                                <h3 data-i18n="svc6-title">Consultoría Digital</h3>
-                                <p data-i18n="svc6-desc">Asesoramiento estratégico para optimizar tu presencia online y maximizar resultados</p>
-                                <div class="tech-tags"><span>SEO</span><span>Analytics</span></div>
-                            </article>
-                        </div>
-
                     </div>
                 </div>
-
-                <button class="svc-arrow svc-next" id="svc-next" aria-label="Servicio siguiente">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
             </div>
-            <div class="svc-dots" id="svc-dots" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -306,12 +299,27 @@
     <section id="sobre-mi" class="section s-clear about-section" aria-labelledby="about-title">
         <div class="container about-grid">
             <div class="about-image reveal">
-                <div class="about-photo-glass" id="about-card">
-                    <div class="card-shine-wrap" id="about-card-tilt">
-                        <img src="images/FotoAboutMe2.jpeg" alt="Juan Cruz Romero" loading="lazy" class="about-photo-img">
-                        <div class="card-glare" aria-hidden="true"></div>
+                <div class="profile-card" id="profile-card">
+                    <div class="profile-card__body">
+                        <div class="profile-card__tile">
+                            <img class="profile-card__photo" src="images/FotoPerfil2.jpg" alt="Juan Cruz Romero" loading="lazy">
+                            <span class="profile-card__holo" aria-hidden="true"></span>
+                            <span class="profile-card__scrim" aria-hidden="true"></span>
+                            <div class="profile-card__info">
+                                <h3 class="profile-card__name">Juan Cruz Romero</h3>
+                                <p class="profile-card__title" data-i18n="pc-role">Desarrollador Front-End</p>
+                            </div>
+                        </div>
+                        <div class="profile-card__footer">
+                            <span class="profile-card__avatar"><img src="images/FaviconJD.png" alt=""></span>
+                            <div class="profile-card__meta">
+                                <span class="profile-card__handle">@johon7nt</span>
+                                <span class="profile-card__status" data-i18n="pc-status">Disponible</span>
+                            </div>
+                            <a class="profile-card__contact" href="#contacto" data-i18n="pc-contact">Contactame</a>
+                        </div>
+                        <span class="profile-card__glare" aria-hidden="true"></span>
                     </div>
-                    <div class="about-decoration" aria-hidden="true"></div>
                 </div>
             </div>
 
@@ -323,7 +331,7 @@
                     Soy asesor comercial técnico B2B en el segmento Mid Market de Lenovo IDG y desarrollador front-end freelance. Esa combinación me permite entender la tecnología, traducirla en valor para el negocio y también construirla. Desarrollo sitios corporativos y tiendas e-commerce a medida con WordPress, WooCommerce, React y JavaScript, siempre con foco en diseño responsive y experiencia de usuario.
                 </p>
 
-                <img src="images/FotoAboutMe2.jpeg" alt="Juan Cruz Romero" loading="lazy" class="about-photo-mobile">
+                <img src="images/FotoPerfil2.jpg" alt="Juan Cruz Romero" loading="lazy" class="about-photo-mobile">
 
                 <div class="about-stats">
                     <div class="about-stat">
@@ -381,38 +389,48 @@
             </div>
 
             <div class="stack-grid">
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy">
+            <div class="bounce-cards" id="stack-cards">
+                <div class="stack-item" style="--brand:228,79,38">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" width="72" height="72" loading="lazy">
                     <span>HTML5</span>
+                    <small data-i18n="stack-cat-markup">Estructura</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy">
+                <div class="stack-item" style="--brand:41,101,241">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" width="72" height="72" loading="lazy">
                     <span>CSS3</span>
+                    <small data-i18n="stack-cat-styles">Estilos</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="44" height="44" loading="lazy">
+                <div class="stack-item" style="--brand:240,219,79">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="72" height="72" loading="lazy">
                     <span>JavaScript</span>
+                    <small data-i18n="stack-cat-logic">Interactividad</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="44" height="44" loading="lazy">
+                <div class="stack-item" style="--brand:97,218,251">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="72" height="72" loading="lazy">
                     <span>React</span>
+                    <small data-i18n="stack-cat-ui">Interfaces</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="" width="44" height="44" loading="lazy" style="filter:invert(1)">
+                <div class="stack-item" style="--brand:79,148,212">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="" width="72" height="72" loading="lazy" style="filter:invert(1)">
                     <span>WordPress</span>
+                    <small data-i18n="stack-cat-cms">Gestor de contenidos</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" width="44" height="44" loading="lazy">
+                <div class="stack-item" style="--brand:162,89,255">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" width="72" height="72" loading="lazy">
                     <span>Figma</span>
+                    <small data-i18n="stack-cat-design">Diseño</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" width="44" height="44" loading="lazy">
+                <div class="stack-item" style="--brand:240,80,50">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" width="72" height="72" loading="lazy">
                     <span>Git</span>
+                    <small data-i18n="stack-cat-vcs">Control de versiones</small>
                 </div>
-                <div class="stack-item glass-card reveal">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" width="44" height="44" loading="lazy" style="filter:invert(1)">
+                <div class="stack-item" style="--brand:200,200,215">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" width="72" height="72" loading="lazy" style="filter:invert(1)">
                     <span>GitHub</span>
+                    <small data-i18n="stack-cat-repo">Repositorios</small>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -430,141 +448,97 @@
             </div>
 
             <!-- ScrollStack: cada card se apila y escala al scrollear (port vanilla, sin Lenis) -->
-            <div class="scroll-stack-scroller" id="proj-stack">
-                <div class="scroll-stack-inner">
+            <div class="pblocks" id="proj-blocks">
 
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: The Park"
-                                 data-project="0"
-                                 onclick="openProject(0)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(0)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaThePark.png" alt="The Park" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span>Online</span></span>
-                                </div>
-                            </div>
+                <article class="project-card pblock reveal" data-project="0" style="--i:0">
+                    <div class="pblock-text project-info">
+                        <div class="pblock-top"><span class="pblock-num">01</span><span class="project-badge"><span>Online</span></span></div>
+                        <h3 data-i18n="projmag-headline">Tienda online para un café de especialidad</h3>
+                        <p class="pblock-client">Magnolia Coffee and Tea · Adrogué</p>
+                        <p class="pblock-desc" data-i18n="projmag-desc">Sitio y tienda online para una cafetería de especialidad en Adrogué, con menú, opciones sin TACC y experiencias</p>
+                        <div class="tech-tags"><span>WordPress</span><span>WooCommerce</span><span>Elementor Pro</span></div>
+                        <div class="pblock-actions">
+                            <button type="button" class="btn btn-primary" onclick="openProject(0)" data-i18n="proj-overlay">Ver proyecto →</button>
+                            <a class="btn btn-glass" href="https://magnoliacoffeeandtea.com/" target="_blank" rel="noopener noreferrer" data-i18n="proj-visit">Visitar sitio</a>
+                        </div>
+                    </div>
+                    <div class="pblock-devices" aria-hidden="true" onclick="openProject(0)">
+                        <div class="pblock-laptop">
+                            <div class="pblock-screen project-img"><img src="images/mockups/magnolia-escritorio.jpg" alt="" loading="lazy"></div>
+                            <div class="pblock-base"></div>
+                        </div>
+                        <div class="pblock-phone"><img src="images/mockups/magnolia-movil.jpg" alt="" loading="lazy"></div>
+                    </div>
+                </article>
+
+                <article class="project-card pblock reveal" data-project="1" style="--i:1">
+                    <div class="pblock-text project-info">
+                        <div class="pblock-top"><span class="pblock-num">02</span><span class="project-badge"><span>Online</span></span></div>
+                        <h3 data-i18n="proj0-headline">Sitio web para una cadena de peluquerías</h3>
+                        <p class="pblock-client" data-i18n="proj0-title">Le Papillon Peluquerías</p>
+                        <p class="pblock-desc" data-i18n="proj0-desc">Sitio web para cadena de peluquerías con galería, servicios y reservas</p>
+                        <div class="tech-tags"><span>WordPress</span><span>Figma</span><span>Elementor</span></div>
+                        <div class="pblock-actions">
+                            <button type="button" class="btn btn-primary" onclick="openProject(1)" data-i18n="proj-overlay">Ver proyecto →</button>
+                            <a class="btn btn-glass" href="https://lepapillonpeluquerias.com/" target="_blank" rel="noopener noreferrer" data-i18n="proj-visit">Visitar sitio</a>
+                        </div>
+                    </div>
+                    <div class="pblock-devices" aria-hidden="true" onclick="openProject(1)">
+                        <div class="pblock-laptop">
+                            <div class="pblock-screen project-img"><img src="images/mockups/lepapillon-escritorio.jpg" alt="" loading="lazy"></div>
+                            <div class="pblock-base"></div>
+                        </div>
+                        <div class="pblock-phone"><img src="images/mockups/lepapillon-movil.jpg" alt="" loading="lazy"></div>
+                    </div>
+                </article>
+
+                <article class="project-card pblock reveal" data-project="2" style="--i:2">
+                    <div class="pblock-text project-info">
+                        <div class="pblock-top"><span class="pblock-num">03</span><span class="project-badge"><span>Online</span></span></div>
+                        <h3 data-i18n="proj3-headline">Web para una agencia de marketing digital</h3>
+                        <p class="pblock-client">TomixVisuals</p>
+                        <p class="pblock-desc" data-i18n="proj3-desc">Página para agencia de marketing digital de alto impacto y estética</p>
+                        <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Figma</span></div>
+                        <div class="pblock-actions">
+                            <button type="button" class="btn btn-primary" onclick="openProject(2)" data-i18n="proj-overlay">Ver proyecto →</button>
+                            <a class="btn btn-glass" href="https://tomixvisuals.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="proj-visit">Visitar sitio</a>
+                        </div>
+                    </div>
+                    <div class="pblock-devices" aria-hidden="true" onclick="openProject(2)">
+                        <div class="pblock-laptop">
+                            <div class="pblock-screen project-img"><img src="images/mockups/tomixvisuals-escritorio.jpg" alt="" loading="lazy"></div>
+                            <div class="pblock-base"></div>
+                        </div>
+                        <div class="pblock-phone"><img src="images/mockups/tomixvisuals-movil.jpg" alt="" loading="lazy"></div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="past">
+                <h3 class="past-title" data-i18n="proj-past">Trabajos anteriores</h3>
+                <ul class="past-list" role="list">
+                    <li>
+                        <article class="project-card past-card glass-card reveal" role="button" tabindex="0" data-project="3" onclick="openProject(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(3)}">
+                            <div class="project-img" aria-hidden="true"><!-- TODO: reemplazar el logo por una captura propia del sitio de The Park --><img src="images/TheParkLogo.png" alt="" loading="lazy"></div>
                             <div class="project-info">
-                                <h3>The Park</h3>
+                                <span class="project-badge"><span>Offline</span></span>
+                                <h4>The Park</h4>
                                 <p data-i18n="projpark-desc">Tienda WooCommerce con ticketing FooEvents, stock sincronizado en tiempo real, códigos QR, hooks PHP personalizados y pasarelas de pago internacionales.</p>
-                                <div class="tech-tags">
-                                    <span>WordPress</span><span>WooCommerce</span><span>FooEvents</span><span>PHP</span>
-                                </div>
                             </div>
                         </article>
-                    </div>
+                    </li>
 
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: Magnolia Coffee and Tea"
-                                 data-project="1"
-                                 onclick="openProject(1)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(1)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaMagnolia.png" alt="Magnolia Coffee and Tea" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span>Online</span></span>
-                                </div>
-                            </div>
+                    <li>
+                        <article class="project-card past-card glass-card reveal" role="button" tabindex="0" data-project="4" onclick="openProject(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(4)}">
+                            <div class="project-img" aria-hidden="true"><img src="images/CapturaUno7Street.png" alt="" loading="lazy"></div>
                             <div class="project-info">
-                                <h3>Magnolia Coffee and Tea</h3>
-                                <p data-i18n="projmag-desc">Sitio y tienda online para una cafetería de especialidad en Adrogué, con menú, opciones sin TACC y experiencias</p>
-                                <div class="tech-tags">
-                                    <span>WordPress</span><span>WooCommerce</span><span>Elementor Pro</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: Le Papillon Peluquerías"
-                                 data-project="2"
-                                 onclick="openProject(2)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(2)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaLePapillon.png" alt="Le Papillon Peluquerías" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span>Online</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="proj0-title">Le Papillon Peluquerías</h3>
-                                <p data-i18n="proj0-desc">Sitio web para cadena de peluquerías con galería, servicios y reservas</p>
-                                <div class="tech-tags">
-                                    <span>WordPress</span><span>Figma</span><span>Elementor</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: Uno7Street"
-                                 data-project="3"
-                                 onclick="openProject(3)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(3)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaUno7Street.png" alt="Uno7Street" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span>Online</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="proj2-title">Uno7Street</h3>
+                                <span class="project-badge"><span>Offline</span></span>
+                                <h4 data-i18n="proj2-title">Uno7Street</h4>
                                 <p data-i18n="proj2-desc">Tienda online de ropa urbana con integración de pago y envío junto a un panel de administración</p>
-                                <div class="tech-tags">
-                                    <span>Empretienda</span><span>Figma</span><span>Edición Audiovisual</span>
-                                </div>
                             </div>
                         </article>
-                    </div>
-
-                    <div class="scroll-stack-card">
-                        <article class="project-card glass-card reveal"
-                                 role="button" tabindex="0"
-                                 aria-label="Ver detalles: TomixVisuals"
-                                 data-project="4"
-                                 onclick="openProject(4)"
-                                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(4)}">
-                            <div class="project-img-wrapper">
-                                <div class="project-img" aria-hidden="true">
-                                    <img src="images/CapturaTomixVisuals.png" alt="TomixVisuals" loading="lazy">
-                                    <div class="project-overlay">
-                                        <span data-i18n="proj-overlay">Ver proyecto →</span>
-                                    </div>
-                                    <span class="project-badge"><span>Online</span></span>
-                                </div>
-                            </div>
-                            <div class="project-info">
-                                <h3 data-i18n="proj3-title">TomixVisuals</h3>
-                                <p data-i18n="proj3-desc">Página para agencia de marketing digital de alto impacto y estética</p>
-                                <div class="tech-tags">
-                                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Figma</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="scroll-stack-end" id="proj-stack-end" aria-hidden="true"></div>
-                </div>
+                    </li>
+                </ul>
             </div>
 
             <div class="proj-more">
@@ -796,7 +770,7 @@
     <footer class="footer s-glass" role="contentinfo">
         <div class="container footer-inner">
             <a href="#hero" class="footer-logo" aria-label="Volver al inicio">
-                <img src="images/FotoIcon.png" alt="Juan Cruz Romero" class="footer-logo-img">
+                <img src="images/LogoJD.png" alt="Juan Cruz Romero" class="footer-logo-img">
             </a>
             <p class="footer-copy" data-i18n="footer-copy">&copy; 2026 JohnDev. All rights reserved.</p>
             <div class="footer-socials" aria-label="Redes sociales">
@@ -920,19 +894,19 @@
                 </svg>
                 <span data-i18n="pp-back">Volver</span>
             </button>
+            <h2 id="ap-title" class="ap-heading" data-i18n="ap-title">Todos los Proyectos</h2>
         </div>
 
         <div class="all-projects-scroll" id="ap-scroll">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-tag" data-i18n="proj-tag">Portfolio</span>
-                    <h2 id="ap-title" class="section-title" data-i18n="ap-title">Todos los Proyectos</h2>
-                    <p class="section-subtitle" data-i18n="ap-subtitle">Todos los trabajos que forman parte de mi portfolio</p>
-                </div>
-
-                <div class="ap-grid" id="ap-grid"></div>
-            </div>
+            <ul class="fm-list" id="ap-grid"></ul>
         </div>
+    </div>
+
+    <!-- Pantalla de carga: al entrar o recargar la página y al entrar a un proyecto -->
+    <div class="proj-loader is-on" id="proj-loader" aria-hidden="true">
+        <div class="proj-loader-mark"><img src="images/LogoJD.png" alt="" width="480" height="270"></div>
+        <span class="proj-loader-name">JohnDev</span>
+        <span class="proj-loader-bar"></span>
     </div>
 
     <!-- Floating action buttons -->
@@ -946,9 +920,15 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/dither.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/main.js"></script>
     <script src="js/i18n.js"></script>
+    <script src="js/scroll-stack.js"></script>
+    <script src="js/profile-card.js"></script>
+    <script src="js/folder.js"></script>
+    <script src="js/bounce-cards.js"></script>
+    <script src="js/flowing-menu.js"></script>
     <script>
         // Back to top
         (function() {

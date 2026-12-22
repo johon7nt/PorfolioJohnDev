@@ -12,14 +12,13 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
 
 // ── Hero entrance ──────────────────────────────────────────────────────────
 (function initHeroAnimation() {
-    // Trigger hero animations after paint
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            requestAnimationFrame(() => document.body.classList.add('loaded'));
-        });
-    } else {
+    // La entrada del hero espera a que termine la pantalla de carga
+    const wait = document.getElementById('proj-loader') && !REDUCED_MOTION ? Math.max(0, 1200 - performance.now()) : 0;
+    const start = () => setTimeout(() => {
         requestAnimationFrame(() => document.body.classList.add('loaded'));
-    }
+    }, wait);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
 })();
 
 
@@ -201,36 +200,12 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
 })();
 
 
-// ── Cursor glow (aura que sigue al mouse con inercia) ─────────────────────
-(function initCursorGlow() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-
-    const glow = document.getElementById('cursor-glow');
-    if (!glow) return;
-
-    let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
-    let x = tx, y = ty;
-
-    document.addEventListener('mousemove', (e) => {
-        tx = e.clientX;
-        ty = e.clientY;
-    }, { passive: true });
-
-    (function loop() {
-        x += (tx - x) * 0.09;
-        y += (ty - y) * 0.09;
-        glow.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-        requestAnimationFrame(loop);
-    })();
-})();
-
-
 // ── Spotlight en glass cards (radial que sigue al mouse) ──────────────────
 (function initCardSpotlight() {
     if (!FINE_POINTER) return;
 
     const cards = document.querySelectorAll(
-        '.service-card, .project-card, .faq-item, .stack-item, .contact-form, .contact-info-card'
+        '.service-card, .project-card, .faq-item, .contact-form, .contact-info-card'
     );
 
     cards.forEach((card) => {
@@ -239,40 +214,6 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
             card.style.setProperty('--mx', `${e.clientX - r.left}px`);
             card.style.setProperty('--my', `${e.clientY - r.top}px`);
         }, { passive: true });
-    });
-})();
-
-
-// ── 3D tilt en cards de servicios ──────────────────────────────────────────
-// (las cards de proyectos no llevan tilt: ya tienen su propio movimiento
-// de scroll-stack y sumarle el tilt del cursor generaba temblor/jitter)
-(function initTilt() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-
-    const MAX_X = 5;   // rotateX máx (deg)
-    const MAX_Y = 7;   // rotateY máx (deg)
-
-    document.querySelectorAll('.service-card').forEach((el) => {
-        const lift = -6;
-        let raf = null;
-
-        el.addEventListener('mousemove', (e) => {
-            if (raf) return;
-            raf = requestAnimationFrame(() => {
-                const r = el.getBoundingClientRect();
-                const px = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
-                const py = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
-                el.style.transform =
-                    `perspective(900px) rotateX(${(-py * MAX_X).toFixed(2)}deg) ` +
-                    `rotateY(${(px * MAX_Y).toFixed(2)}deg) translateY(${lift}px)`;
-                raf = null;
-            });
-        });
-
-        el.addEventListener('mouseleave', () => {
-            if (raf) { cancelAnimationFrame(raf); raf = null; }
-            el.style.transform = '';
-        });
     });
 })();
 
@@ -296,169 +237,6 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
             btn.style.transform = '';
         });
     });
-})();
-
-
-// ── Tarjeta brillante "Quién Soy" (tilt 3D + brillo + holográfico) ─────────
-(function initAboutCardHolo() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-
-    const card = document.getElementById('about-card');
-    const tilt = document.getElementById('about-card-tilt');
-    if (!card || !tilt) return;
-
-    const MAX_ROT = 8; // deg
-
-    card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-
-        const rotY = (px - 0.5) * MAX_ROT * 2;
-        const rotX = -(py - 0.5) * MAX_ROT * 2;
-
-        tilt.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        tilt.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        tilt.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-        tilt.classList.add('is-active');
-    }, { passive: true });
-
-    card.addEventListener('mouseleave', () => {
-        tilt.classList.remove('is-active');
-        tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    });
-})();
-
-
-// ── ScrollStack (port vanilla de React Bits, sin Lenis) ────────────────────
-// Las cards de "Proyectos Destacados" se apilan y escalan a medida que
-// se scrollea, ancladas con la posición nativa de la ventana.
-(function initScrollStack() {
-    if (REDUCED_MOTION) return;
-
-    const scroller = document.getElementById('proj-stack');
-    const endEl = document.getElementById('proj-stack-end');
-    if (!scroller || !endEl) return;
-
-    const cards = Array.from(scroller.querySelectorAll('.scroll-stack-card'));
-    if (!cards.length) return;
-
-    // Config — igual a los defaults documentados del componente
-    const ITEM_SCALE          = 0.03;
-    const ITEM_STACK_DISTANCE = 30;
-    const STACK_POSITION      = '20%';
-    const SCALE_END_POSITION  = '10%';
-    const BASE_SCALE          = 0.85;
-
-    const lastTransforms = new Map();
-    let isUpdating = false;
-    let cardTops = [];
-    let endElementTop = 0;
-
-    function parsePercentage(value, containerHeight) {
-        if (typeof value === 'string' && value.includes('%')) {
-            return (parseFloat(value) / 100) * containerHeight;
-        }
-        return parseFloat(value);
-    }
-
-    function calculateProgress(scrollTop, start, end) {
-        if (scrollTop < start) return 0;
-        if (scrollTop > end) return 1;
-        return (scrollTop - start) / (end - start);
-    }
-
-    // Medir la posición ORIGINAL de cada card (sin transform) una sola vez.
-    // Si se remidiera con getBoundingClientRect() en cada frame, el propio
-    // transform ya aplicado desplazaría ese rect, y el próximo cálculo
-    // partiría de una base incorrecta — un circuito de realimentación que
-    // hace oscilar el valor entre dos posiciones (el "temblor" al scrollear
-    // lento). Por eso se cachea la posición estática y solo se recalcula
-    // en resize.
-    function measureOffsets() {
-        cards.forEach((card) => { card.style.transform = 'none'; });
-        cardTops = cards.map((card) => card.getBoundingClientRect().top + window.scrollY);
-        endElementTop = endEl.getBoundingClientRect().top + window.scrollY;
-    }
-
-    function updateCardTransforms() {
-        if (isUpdating) return;
-        isUpdating = true;
-
-        const scrollTop = window.scrollY;
-        const containerHeight = window.innerHeight;
-        const stackPositionPx = parsePercentage(STACK_POSITION, containerHeight);
-        const scaleEndPositionPx = parsePercentage(SCALE_END_POSITION, containerHeight);
-        const pinEnd = endElementTop - containerHeight / 2;
-
-        cards.forEach((card, i) => {
-            const cardTop = cardTops[i];
-            const triggerStart = cardTop - stackPositionPx - ITEM_STACK_DISTANCE * i;
-            const triggerEnd = cardTop - scaleEndPositionPx;
-            const pinStart = triggerStart;
-
-            const scaleProgress = calculateProgress(scrollTop, triggerStart, triggerEnd);
-            const targetScale = BASE_SCALE + i * ITEM_SCALE;
-            const scale = 1 - scaleProgress * (1 - targetScale);
-
-            let translateY = 0;
-            const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd;
-
-            if (isPinned) {
-                translateY = scrollTop - cardTop + stackPositionPx + ITEM_STACK_DISTANCE * i;
-            } else if (scrollTop > pinEnd) {
-                translateY = pinEnd - cardTop + stackPositionPx + ITEM_STACK_DISTANCE * i;
-            }
-
-            const next = {
-                translateY: Math.round(translateY * 100) / 100,
-                scale: Math.round(scale * 1000) / 1000,
-            };
-
-            const prev = lastTransforms.get(i);
-            const changed = !prev ||
-                Math.abs(prev.translateY - next.translateY) > 0.1 ||
-                Math.abs(prev.scale - next.scale) > 0.001;
-
-            if (changed) {
-                card.style.transform = `translate3d(0, ${next.translateY}px, 0) scale(${next.scale})`;
-                lastTransforms.set(i, next);
-            }
-        });
-
-        isUpdating = false;
-    }
-
-    cards.forEach((card) => {
-        card.style.willChange = 'transform';
-        card.style.transformOrigin = 'top center';
-        card.style.backfaceVisibility = 'hidden';
-    });
-
-    measureOffsets();
-
-    let ticking = false;
-    function onScroll() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-            updateCardTransforms();
-            ticking = false;
-        });
-    }
-
-    let resizeTimer;
-    function onResize() {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            measureOffsets();
-            updateCardTransforms();
-        }, 150);
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-    updateCardTransforms();
 })();
 
 
@@ -779,27 +557,6 @@ const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').m
                 heroContent.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3);
                 heroContent.style.transform = `translateY(${(y * 0.18).toFixed(1)}px)`;
             }
-            raf = null;
-        });
-    }, { passive: true });
-})();
-
-
-// ── Parallax sutil del fondo global con el mouse ───────────────────────────
-(function initBgParallax() {
-    if (!FINE_POINTER || REDUCED_MOTION) return;
-
-    const bg = document.getElementById('global-bg');
-    if (!bg) return;
-
-    let raf = null;
-
-    document.addEventListener('mousemove', (e) => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-            const dx = (e.clientX / window.innerWidth - 0.5) * -22;
-            const dy = (e.clientY / window.innerHeight - 0.5) * -14;
-            bg.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
             raf = null;
         });
     }, { passive: true });

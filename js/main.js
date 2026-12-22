@@ -8,34 +8,6 @@
 // ── Project data ────────────────────────────────────────────────────────────
 const PROJECTS = [
     {
-        status: 'offline',
-        title: 'The Park',
-        title_en: 'The Park',
-        description: 'Tienda WooCommerce con ticketing FooEvents, stock sincronizado en tiempo real, códigos QR, hooks PHP personalizados y pasarelas de pago internacionales.',
-        description_en: 'WooCommerce store with FooEvents ticketing, real-time synced stock, QR codes, custom PHP hooks, and international payment gateways.',
-        tags: ['WordPress', 'WooCommerce', 'FooEvents', 'PHP'],
-        imgSrc: 'images/CapturaThePark.png',
-        challenges: `
-            <div class="ch-block">
-                <p class="ch-block-title">Concepto Visual</p>
-                <p>No era solo diseñar una web, sino construir una <strong class="ch-mark">plataforma de alta performance</strong> para un estudio de danza. La paleta de <strong class="ch-mark">negros profundos y verdes vibrantes</strong> rompe con lo tradicional, evocando la energía rebelde y urbana que define a sus bailarines. Tipografías de alto contraste y composiciones que guían al usuario desde la inspiración hasta la acción.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Arquitectura Técnica</p>
-                <p>Este proyecto exigió una integración compleja: <strong class="ch-mark">WooCommerce + FooEvents</strong> para automatizar la venta de pases y reserva de clases con un checkout impecable. Sumé <strong class="ch-mark">PHP a medida</strong> para extender las funcionalidades del core, logrando una herramienta que no solo impacta visualmente, sino que gestiona el negocio de forma eficiente y escalable.</p>
-            </div>`,
-        challenges_en: `
-            <div class="ch-block">
-                <p class="ch-block-title">Visual Concept</p>
-                <p>This wasn't just about designing a website, it was about building a <strong class="ch-mark">high-performance platform</strong> for a dance studio. The palette of <strong class="ch-mark">deep blacks and vibrant greens</strong> breaks with tradition, evoking the rebellious urban energy that defines its dancers. High-contrast typography and layouts guiding users from inspiration to action.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Technical Architecture</p>
-                <p>This project demanded complex integration: <strong class="ch-mark">WooCommerce + FooEvents</strong> to automate class pass sales and reservations with a flawless checkout. I added <strong class="ch-mark">custom PHP</strong> to extend core functionality, creating a tool that not only makes a visual impact but manages the business efficiently and scalably.</p>
-            </div>`,
-        live: '',
-    },
-    {
         status: 'online',
         title: 'Magnolia Coffee and Tea',
         title_en: 'Magnolia Coffee and Tea',
@@ -99,41 +71,6 @@ const PROJECTS = [
         ],
     },
     {
-        status: 'offline',
-        title: 'Uno7Street',
-        title_en: 'Uno7Street',
-        description: 'Un proyecto de identidad visual pura. Configuré la tienda online sobre la plataforma Empretienda, centrando el impacto en una estética GRUNGE, urbana y rebelde. Me encargué íntegramente de la edición del producto y el diseño del banner principal, logrando una coherencia visual que respira la esencia "street" de la marca.',
-        description_en: 'A pure visual identity project. I set up the online store on the Empretienda platform, focusing the impact on a GRUNGE, urban and rebellious aesthetic. I was fully responsible for product editing and the design of the main banner, achieving visual coherence that breathes the "street" essence of the brand.',
-        tags: ['Empretienda', 'Figma', 'Edición Audiovisual'],
-        imgSrc: 'images/CapturaUno7Street.png',
-        challenges: `
-            <div class="ch-block">
-                <p class="ch-block-title">Producción Visual</p>
-                <p>El desafío fue transformar una tienda estándar en una <strong class="ch-mark">experiencia de marca auténtica</strong>. Mi rol fue integral: edición de producto buscando ángulos y contrastes que resalten texturas y diseño de prendas, más el <strong class="ch-mark">banner principal</strong> como pieza central que establece el tono visual GRUNGE desde el primer segundo.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Plataforma &amp; Optimización</p>
-                <p>Trabajé sobre <strong class="ch-mark">Empretienda</strong> optimizando cada recurso visual para que el sitio cargue rápido sin perder calidad ni impacto estético. Un proyecto que demuestra que <strong class="ch-mark">tecnología e identidad visual</strong> pueden trabajar juntas para potenciar un negocio de punta a punta.</p>
-            </div>`,
-        challenges_en: `
-            <div class="ch-block">
-                <p class="ch-block-title">Visual Production</p>
-                <p>The challenge was transforming a standard store into an <strong class="ch-mark">authentic brand experience</strong>. My role was integral: product editing to find angles and contrasts that highlight textures and garment design, plus the <strong class="ch-mark">main banner</strong> as the central piece that establishes the GRUNGE visual tone from the first second.</p>
-            </div>
-            <div class="ch-block">
-                <p class="ch-block-title">Platform &amp; Optimization</p>
-                <p>I worked on <strong class="ch-mark">Empretienda</strong>, optimizing every visual resource so the site loads fast without losing quality or aesthetic impact. A project that proves <strong class="ch-mark">technology and visual identity</strong> can work together to power a business end to end.</p>
-            </div>`,
-        live: 'https://uno7street.empretienda.com.ar/',
-        // Métricas de impacto — REEMPLAZAR con datos reales del proyecto
-        // pct = llenado del anillo (0-100); value = número que se muestra
-        metrics: [
-            { value: 35, prefix: '+', suffix: '%', pct: 35, label: 'Conversión', label_en: 'Conversion' },
-            { value: 40, prefix: '+', pct: 62, label: 'Productos editados', label_en: 'Products edited' },
-            { value: 1.5, suffix: 's', decimals: 1, pct: 88, label: 'Tiempo de carga', label_en: 'Load time' },
-        ],
-    },
-    {
         status: 'online',
         title: 'TomixVisuals',
         title_en: 'TomixVisuals',
@@ -166,6 +103,70 @@ const PROJECTS = [
             { value: 98, suffix: '/100', pct: 98, label: 'Lighthouse', label_en: 'Lighthouse' },
             { value: 1.2, suffix: 's', decimals: 1, pct: 92, label: 'First Paint', label_en: 'First Paint' },
             { value: 60, suffix: 'fps', pct: 100, label: 'Animaciones fluidas', label_en: 'Smooth animations' },
+        ],
+    },
+    {
+        status: 'offline',
+        title: 'The Park',
+        title_en: 'The Park',
+        description: 'Tienda WooCommerce con ticketing FooEvents, stock sincronizado en tiempo real, códigos QR, hooks PHP personalizados y pasarelas de pago internacionales.',
+        description_en: 'WooCommerce store with FooEvents ticketing, real-time synced stock, QR codes, custom PHP hooks, and international payment gateways.',
+        tags: ['WordPress', 'WooCommerce', 'FooEvents', 'PHP'],
+        // TODO: reemplazar el logo por una captura propia del sitio de The Park
+        imgSrc: 'images/TheParkLogo.png',
+        challenges: `
+            <div class="ch-block">
+                <p class="ch-block-title">Concepto Visual</p>
+                <p>No era solo diseñar una web, sino construir una <strong class="ch-mark">plataforma de alta performance</strong> para un estudio de danza. La paleta de <strong class="ch-mark">negros profundos y verdes vibrantes</strong> rompe con lo tradicional, evocando la energía rebelde y urbana que define a sus bailarines. Tipografías de alto contraste y composiciones que guían al usuario desde la inspiración hasta la acción.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Arquitectura Técnica</p>
+                <p>Este proyecto exigió una integración compleja: <strong class="ch-mark">WooCommerce + FooEvents</strong> para automatizar la venta de pases y reserva de clases con un checkout impecable. Sumé <strong class="ch-mark">PHP a medida</strong> para extender las funcionalidades del core, logrando una herramienta que no solo impacta visualmente, sino que gestiona el negocio de forma eficiente y escalable.</p>
+            </div>`,
+        challenges_en: `
+            <div class="ch-block">
+                <p class="ch-block-title">Visual Concept</p>
+                <p>This wasn't just about designing a website, it was about building a <strong class="ch-mark">high-performance platform</strong> for a dance studio. The palette of <strong class="ch-mark">deep blacks and vibrant greens</strong> breaks with tradition, evoking the rebellious urban energy that defines its dancers. High-contrast typography and layouts guiding users from inspiration to action.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Technical Architecture</p>
+                <p>This project demanded complex integration: <strong class="ch-mark">WooCommerce + FooEvents</strong> to automate class pass sales and reservations with a flawless checkout. I added <strong class="ch-mark">custom PHP</strong> to extend core functionality, creating a tool that not only makes a visual impact but manages the business efficiently and scalably.</p>
+            </div>`,
+        live: '',
+    },
+    {
+        status: 'offline',
+        title: 'Uno7Street',
+        title_en: 'Uno7Street',
+        description: 'Un proyecto de identidad visual pura. Configuré la tienda online sobre la plataforma Empretienda, centrando el impacto en una estética GRUNGE, urbana y rebelde. Me encargué íntegramente de la edición del producto y el diseño del banner principal, logrando una coherencia visual que respira la esencia "street" de la marca.',
+        description_en: 'A pure visual identity project. I set up the online store on the Empretienda platform, focusing the impact on a GRUNGE, urban and rebellious aesthetic. I was fully responsible for product editing and the design of the main banner, achieving visual coherence that breathes the "street" essence of the brand.',
+        tags: ['Empretienda', 'Figma', 'Edición Audiovisual'],
+        imgSrc: 'images/CapturaUno7Street.png',
+        challenges: `
+            <div class="ch-block">
+                <p class="ch-block-title">Producción Visual</p>
+                <p>El desafío fue transformar una tienda estándar en una <strong class="ch-mark">experiencia de marca auténtica</strong>. Mi rol fue integral: edición de producto buscando ángulos y contrastes que resalten texturas y diseño de prendas, más el <strong class="ch-mark">banner principal</strong> como pieza central que establece el tono visual GRUNGE desde el primer segundo.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Plataforma &amp; Optimización</p>
+                <p>Trabajé sobre <strong class="ch-mark">Empretienda</strong> optimizando cada recurso visual para que el sitio cargue rápido sin perder calidad ni impacto estético. Un proyecto que demuestra que <strong class="ch-mark">tecnología e identidad visual</strong> pueden trabajar juntas para potenciar un negocio de punta a punta.</p>
+            </div>`,
+        challenges_en: `
+            <div class="ch-block">
+                <p class="ch-block-title">Visual Production</p>
+                <p>The challenge was transforming a standard store into an <strong class="ch-mark">authentic brand experience</strong>. My role was integral: product editing to find angles and contrasts that highlight textures and garment design, plus the <strong class="ch-mark">main banner</strong> as the central piece that establishes the GRUNGE visual tone from the first second.</p>
+            </div>
+            <div class="ch-block">
+                <p class="ch-block-title">Platform &amp; Optimization</p>
+                <p>I worked on <strong class="ch-mark">Empretienda</strong>, optimizing every visual resource so the site loads fast without losing quality or aesthetic impact. A project that proves <strong class="ch-mark">technology and visual identity</strong> can work together to power a business end to end.</p>
+            </div>`,
+        live: 'https://uno7street.empretienda.com.ar/',
+        // Métricas de impacto — REEMPLAZAR con datos reales del proyecto
+        // pct = llenado del anillo (0-100); value = número que se muestra
+        metrics: [
+            { value: 35, prefix: '+', suffix: '%', pct: 35, label: 'Conversión', label_en: 'Conversion' },
+            { value: 40, prefix: '+', pct: 62, label: 'Productos editados', label_en: 'Products edited' },
+            { value: 1.5, suffix: 's', decimals: 1, pct: 88, label: 'Tiempo de carga', label_en: 'Load time' },
         ],
     },
     {
@@ -264,10 +265,10 @@ const offlineHTML = (project) =>
     isOffline(project) ? `<p class="project-offline" data-i18n="proj-offline">${offlineText()}</p>` : '';
 
 // Cards destacadas: badge y etiqueta según el estado de cada proyecto
-document.querySelectorAll('#proj-stack .project-card').forEach((card) => {
+document.querySelectorAll('#proyectos .project-card').forEach((card) => {
     const project = PROJECTS[card.dataset.project];
     card.querySelector('.project-badge').outerHTML = badgeHTML(project);
-    card.querySelector('.project-info').insertAdjacentHTML('beforeend', offlineHTML(project));
+    if (card.classList.contains('past-card')) card.querySelector('.project-info').insertAdjacentHTML('beforeend', offlineHTML(project));
 });
 
 // ── Navbar ──────────────────────────────────────────────────────────────────
@@ -547,40 +548,15 @@ function populateProject(index) {
     ppHeroText.style.transform = '';
 }
 
-// ── Transición FLIP: la card se expande hasta el hero ───────────────────────
-function runFlip(index) {
-    // Con la pestaña oculta las animaciones quedan pausadas: mejor abrir directo
-    if (document.hidden) return;
-    const cardImg = document.querySelector(`.project-card[data-project="${index}"] .project-img img`);
-    if (!cardImg || !ppHeroMedia || typeof ppHeroMedia.animate !== 'function') return;
-
-    const from = cardImg.getBoundingClientRect();
-    if (!from.width || !from.height) return;
-    const to = ppHeroMedia.getBoundingClientRect();
-
-    const clone = document.createElement('div');
-    clone.className = 'pp-flip-clone';
-    clone.style.top = `${from.top}px`;
-    clone.style.left = `${from.left}px`;
-    clone.style.width = `${from.width}px`;
-    clone.style.height = `${from.height}px`;
-    clone.style.backgroundImage = `url('${PROJECTS[index].imgSrc}')`;
-    document.body.appendChild(clone);
-
-    ppHeroMedia.style.opacity = '0';
-
-    const anim = clone.animate([
-        { transform: 'translate(0, 0) scale(1, 1)', borderRadius: '14px' },
-        {
-            transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) ` +
-                       `scale(${to.width / from.width}, ${to.height / from.height})`,
-            borderRadius: '0px',
-        },
-    ], { duration: 560, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
-
-    anim.onfinish = anim.oncancel = () => {
-        ppHeroMedia.style.opacity = '';
-        clone.remove();
+// ── Pantalla de carga con la firma, al entrar a un proyecto ─────────────────
+function showProjectLoader() {
+    const loader = document.getElementById('proj-loader');
+    if (!loader) return;
+    loader.classList.remove('is-on');
+    void loader.offsetWidth; // reinicia las animaciones
+    loader.classList.add('is-on');
+    loader.onanimationend = (e) => {
+        if (e.target === loader) loader.classList.remove('is-on');
     };
 }
 
@@ -636,7 +612,7 @@ window.openProject = function openProject(index, opts = {}) {
     ppPage.classList.add('open');
     document.body.style.overflow = 'hidden';
 
-    if (!opts.instant && !PREFERS_REDUCED) runFlip(index);
+    if (!opts.fromHistory && !PREFERS_REDUCED) showProjectLoader();
 
     requestAnimationFrame(() => ppBack.focus());
 };
@@ -748,42 +724,15 @@ function requestCloseProject() {
     let apPreviouslyFocused = null;
 
     function renderGrid() {
-        apGrid.innerHTML = PROJECTS.map((project, i) => `
-            <article class="project-card glass-card"
-                     role="button" tabindex="0"
-                     aria-label="Ver detalles: ${localized(project, 'title')}"
-                     data-project="${i}">
-                <div class="project-img-wrapper">
-                    <div class="project-img" aria-hidden="true">
-                        <img src="${project.imgSrc}" alt="${localized(project, 'title')}" loading="lazy">
-                        <div class="project-overlay">
-                            <span data-i18n="proj-overlay">Ver proyecto →</span>
-                        </div>
-                        ${badgeHTML(project)}
-                    </div>
-                </div>
-                <div class="project-info">
-                    <h3>${localized(project, 'title')}</h3>
-                    <p>${localized(project, 'description')}</p>
-                    <div class="tech-tags">${project.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-                    ${offlineHTML(project)}
-                </div>
-            </article>
-        `).join('');
-
-        apGrid.querySelectorAll('.project-card').forEach((card) => {
-            const idx = Number(card.dataset.project);
-            const go = () => {
-                closeAllProjects();
-                window.openProject(idx);
-            };
-            card.addEventListener('click', go);
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    go();
-                }
-            });
+        const items = PROJECTS.map((project) => ({
+            title: localized(project, 'title'),
+            image: project.imgSrc,
+            offline: isOffline(project),
+            status: isOffline(project) ? 'Offline' : 'Online',
+        }));
+        window.renderFlowingMenu(apGrid, items, (idx) => {
+            closeAllProjects();
+            window.openProject(idx);
         });
     }
 
@@ -820,133 +769,6 @@ function requestCloseProject() {
     window.refreshAllProjectsGrid = () => {
         if (apPage.classList.contains('open')) renderGrid();
     };
-})();
-
-
-// ── Services Carousel (infinite loop) ───────────────────────────────────────
-(function initServicesCarousel() {
-    const track    = document.getElementById('svc-track');
-    const prevBtn  = document.getElementById('svc-prev');
-    const nextBtn  = document.getElementById('svc-next');
-    const dotsEl   = document.getElementById('svc-dots');
-    const viewport = document.querySelector('.svc-viewport');
-
-    if (!track || !viewport) return;
-
-    const origSlides = Array.from(track.querySelectorAll('.svc-slide'));
-    const TOTAL  = origSlides.length; // 6
-    const BUFFER = 3;                 // clones on each side
-    let current  = BUFFER;            // points to real slide 0
-
-    // ── Build buffer clones ─────────────────────────────────────────────────
-    (function buildClones() {
-        for (let i = BUFFER - 1; i >= 0; i--) {
-            const clone = origSlides[TOTAL - BUFFER + i].cloneNode(true);
-            clone.classList.add('svc-clone');
-            clone.classList.remove('is-active');
-            clone.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-            track.insertBefore(clone, track.firstElementChild);
-        }
-        for (let i = 0; i < BUFFER; i++) {
-            const clone = origSlides[i].cloneNode(true);
-            clone.classList.add('svc-clone');
-            clone.classList.remove('is-active');
-            clone.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-            track.appendChild(clone);
-        }
-    })();
-
-    // ── Helpers ─────────────────────────────────────────────────────────────
-    function allSlides()      { return Array.from(track.querySelectorAll('.svc-slide')); }
-    function inCarouselMode() { return window.innerWidth <= 1024; }
-    function visibleCount()   { return window.innerWidth > 768 ? 3 : 1; }
-    function realIndex()      { return ((current - BUFFER) % TOTAL + TOTAL) % TOTAL; }
-
-    function computeOffset(idx) {
-        const count  = visibleCount();
-        const slideW = viewport.offsetWidth / count;
-        return count === 3 ? (1 - idx) * slideW : -idx * slideW;
-    }
-
-    // ── Dots ────────────────────────────────────────────────────────────────
-    function buildDots() {
-        dotsEl.innerHTML = '';
-        for (let i = 0; i < TOTAL; i++) {
-            const btn = document.createElement('button');
-            btn.className = 'svc-dot' + (i === 0 ? ' is-active' : '');
-            btn.setAttribute('aria-label', `Servicio ${i + 1}`);
-            btn.addEventListener('click', () => goTo(BUFFER + i));
-            dotsEl.appendChild(btn);
-        }
-    }
-
-    function syncDots() {
-        const ri = realIndex();
-        dotsEl.querySelectorAll('.svc-dot').forEach((d, i) => d.classList.toggle('is-active', i === ri));
-    }
-
-    function syncSlides() {
-        allSlides().forEach((s, i) => s.classList.toggle('is-active', i === current));
-    }
-
-    // ── Position ─────────────────────────────────────────────────────────────
-    function applyPosition() {
-        track.style.transform = `translateX(${computeOffset(current)}px)`;
-    }
-
-    // Instant jump without animation (for infinite wrap-around)
-    function jumpTo(idx) {
-        track.style.transition = 'none';
-        current = idx;
-        track.style.transform = `translateX(${computeOffset(current)}px)`;
-        syncSlides();
-        track.getBoundingClientRect(); // force reflow
-        requestAnimationFrame(() => { track.style.transition = ''; });
-        syncDots();
-    }
-
-    function goTo(idx) {
-        current = idx;
-        applyPosition();
-        syncSlides();
-        syncDots();
-    }
-
-    // After each animated transition, wrap if we're on a clone
-    track.addEventListener('transitionend', e => {
-        if (e.propertyName !== 'transform') return;
-        if (current < BUFFER)               jumpTo(current + TOTAL);
-        else if (current >= BUFFER + TOTAL) jumpTo(current - TOTAL);
-    });
-
-    // ── Setup / resize ────────────────────────────────────────────────────────
-    function setup() {
-        if (!inCarouselMode()) {
-            track.style.transform = '';
-            track.style.transition = '';
-            current = BUFFER;
-            syncSlides();
-            return;
-        }
-        buildDots();
-        jumpTo(BUFFER);
-    }
-
-    prevBtn.addEventListener('click', () => goTo(current - 1));
-    nextBtn.addEventListener('click', () => goTo(current + 1));
-
-    // Touch swipe
-    let tx = 0;
-    viewport.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-    viewport.addEventListener('touchend',   e => {
-        const dx = tx - e.changedTouches[0].clientX;
-        if (Math.abs(dx) > 48) goTo(dx > 0 ? current + 1 : current - 1);
-    }, { passive: true });
-
-    setup();
-
-    let rTimer;
-    window.addEventListener('resize', () => { clearTimeout(rTimer); rTimer = setTimeout(setup, 150); });
 })();
 
 
@@ -1053,4 +875,17 @@ function requestCloseProject() {
             submitBtn.disabled = false;
         }
     });
+})();
+
+// ── Menú lateral: marca la sección visible ──────────────────────────────────
+(function initSideNav() {
+    const links = document.querySelectorAll('.side-nav ul a');
+    if (!links.length) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const link = document.querySelector(`.side-nav ul a[href="#${entry.target.id}"]`);
+            if (link) link.classList.toggle('is-current', entry.isIntersecting);
+        });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    links.forEach((link) => observer.observe(document.querySelector(link.getAttribute('href'))));
 })();
