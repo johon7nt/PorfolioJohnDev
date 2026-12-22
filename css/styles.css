@@ -2450,6 +2450,22 @@ ul {
     animation: pulse 2s ease-in-out infinite;
 }
 
+.project-badge.is-offline::before {
+    background: #8E8E93;
+    box-shadow: none;
+    animation: none;
+}
+
+.project-offline {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FF9F0A;
+}
+
+#pp-offline { text-align: center; margin: 24px 0; font-size: 0.95rem; }
+#pp-offline[hidden] { display: none; }
+
 /* ================================================
    VER MÁS PROYECTOS (botón al final de la grilla destacada)
    ================================================ */
