@@ -1,0 +1,34 @@
+# Portfolio john-dev.com.ar (Hostinger)
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # www -> sin www
+    RewriteCond %{HTTP_HOST} ^www\.john-dev\.com\.ar$ [NC]
+    RewriteRule ^ https://john-dev.com.ar%{REQUEST_URI} [R=301,L]
+
+    # http -> https (solo en el dominio propio, para poder probar en la dirección temporal)
+    RewriteCond %{HTTP_HOST} ^john-dev\.com\.ar$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://john-dev.com.ar%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# No publicar archivos internos (.well-known queda libre para el certificado SSL)
+<IfModule mod_alias.c>
+    RedirectMatch 404 /\.(?!well-known/)
+    RedirectMatch 404 /README\.md$
+</IfModule>
+
+<IfModule mod_headers.c>
+    # HTML, CSS y JS: el navegador pregunta siempre si hay una versión nueva
+    <FilesMatch "\.(html|css|js)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+    # Imágenes: una semana
+    <FilesMatch "\.(png|jpe?g|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
