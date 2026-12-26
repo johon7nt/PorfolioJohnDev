@@ -35,6 +35,23 @@ const TRANSLATIONS = {
         'stat-sat':         'Clientes',
         'about-btn-cta':    'Trabajemos juntos',
         'about-btn-cv':     'Ver mi CV',
+        'alt-logo': 'Logo de JohnDev',
+        'alt-html5': 'Logo de HTML5',
+        'alt-css3': 'Logo de CSS3',
+        'alt-javascript': 'Logo de JavaScript',
+        'alt-react': 'Logo de React',
+        'alt-wordpress': 'Logo de WordPress',
+        'alt-figma': 'Logo de Figma',
+        'alt-git': 'Logo de Git',
+        'alt-github': 'Logo de GitHub',
+        'alt-magnolia-desktop': 'Sitio de Magnolia Coffee and Tea en computadora',
+        'alt-magnolia-mobile': 'Sitio de Magnolia Coffee and Tea en celular',
+        'alt-lepapillon-desktop': 'Sitio de Le Papillon Peluquerías en computadora',
+        'alt-lepapillon-mobile': 'Sitio de Le Papillon Peluquerías en celular',
+        'alt-tomixvisuals-desktop': 'Sitio de TomixVisuals en computadora',
+        'alt-tomixvisuals-mobile': 'Sitio de TomixVisuals en celular',
+        'alt-thepark': 'Logo de The Park Dance Studio',
+        'alt-uno7': 'Captura de la tienda online Uno7Street',
         'stack-cat-markup': 'Estructura',
         'stack-cat-styles': 'Estilos',
         'stack-cat-logic': 'Interactividad',
@@ -146,6 +163,23 @@ const TRANSLATIONS = {
         'stat-sat':         'Clients',
         'about-btn-cta':    "Let's work together",
         'about-btn-cv':     'View my CV',
+        'alt-logo': 'JohnDev logo',
+        'alt-html5': 'HTML5 logo',
+        'alt-css3': 'CSS3 logo',
+        'alt-javascript': 'JavaScript logo',
+        'alt-react': 'React logo',
+        'alt-wordpress': 'WordPress logo',
+        'alt-figma': 'Figma logo',
+        'alt-git': 'Git logo',
+        'alt-github': 'GitHub logo',
+        'alt-magnolia-desktop': 'Magnolia Coffee and Tea website on desktop',
+        'alt-magnolia-mobile': 'Magnolia Coffee and Tea website on mobile',
+        'alt-lepapillon-desktop': 'Le Papillon Peluquerías website on desktop',
+        'alt-lepapillon-mobile': 'Le Papillon Peluquerías website on mobile',
+        'alt-tomixvisuals-desktop': 'TomixVisuals website on desktop',
+        'alt-tomixvisuals-mobile': 'TomixVisuals website on mobile',
+        'alt-thepark': 'The Park Dance Studio logo',
+        'alt-uno7': 'Screenshot of the Uno7Street online store',
         'stack-cat-markup': 'Structure',
         'stack-cat-styles': 'Styling',
         'stack-cat-logic': 'Interactivity',
@@ -236,6 +270,11 @@ const TRANSLATIONS = {
         document.querySelectorAll('[data-i18n]').forEach((el) => {
             const key = el.dataset.i18n;
             if (t[key] !== undefined) el.innerHTML = t[key];
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+            const key = el.dataset.i18nAlt;
+            if (t[key] !== undefined) el.alt = t[key];
         });
 
         document.querySelectorAll('[data-i18n-href]').forEach((el) => {

@@ -518,6 +518,7 @@ function populateProject(index) {
     ppHeroImg.src = project.imgSrc;
     ppHeroImg.alt = title;
     ppTitle.textContent = title;
+    ppHeroImg.alt = title;
     ppTopbarTitle.textContent = title;
     ppDesc.textContent = localized(project, 'description');
     ppChallenges.innerHTML = localized(project, 'challenges');
